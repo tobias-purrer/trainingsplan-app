@@ -2,35 +2,74 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Trainingsplan">
-  <meta name="theme-color" content="#0f172a">
-  <title>Trainingsplan – Minimalbeispiel (PWA)</title>
-  <!-- Inline SVG App Icon & Data-URI Web Manifest für iPhone Home-Bildschirm Test -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f172a'/%3E%3Cpath d='M45 72v36M63 58v64M117 58v64M135 72v36M63 90h54' stroke='%2338bdf8' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Trainingsplan%22%2C%22short_name%22%3A%22Training%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+  <meta name="theme-color" content="#000000">
+  <title>Trainingsplan</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0c0e'/%3E%3Cpath d='M42 72v36M60 56v68M120 56v68M138 72v36M60 90h60' stroke='%23e11d48' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Trainingsplan%22%2C%22short_name%22%3A%22Training%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%7D">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --brand: #0284c7;
-      --brand-hover: #0369a1;
-      --brand-ink: #ffffff;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --bg: #000000;
+      --bg-elevated: #0e1014;
+      --surface: #161920;
+      --surface-2: #1f232c;
+      --border: #2a2f3a;
+      --ink: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --muted: #8b95a5;
+      --brand: #dc2626;
+      --brand-hover: #ef4444;
+      --brand-soft: rgba(220, 38, 38, 0.16);
+      --brand-border: rgba(220, 38, 38, 0.45);
+      --topbar-bg: rgba(0, 0, 0, 0.85);
+      --timer-bg: rgba(24, 27, 35, 0.92);
+      --glass-bg: rgba(26, 29, 38, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.18);
+      --glass-slider-bg: rgba(255, 255, 255, 0.14);
+      --glass-slider-border: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --comment-ink: #fca5a5;
+      --danger-ink: #f87171;
+      --success: #22c55e;
+      --radius: 14px;
+      --radius-sm: 10px;
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
       --space-4: 16px;
+      --space-5: 20px;
       --space-6: 24px;
+      --nav-height: 64px;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f2f2f7;
+      --bg-elevated: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #edf0f5;
+      --border: #d8dee8;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --brand: #dc2626;
+      --brand-hover: #b91c1c;
+      --brand-soft: rgba(220, 38, 38, 0.1);
+      --brand-border: rgba(220, 38, 38, 0.3);
+      --topbar-bg: rgba(242, 242, 247, 0.85);
+      --timer-bg: rgba(255, 255, 255, 0.94);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(15, 23, 42, 0.1);
+      --glass-highlight: rgba(255, 255, 255, 0.85);
+      --glass-slider-bg: rgba(255, 255, 255, 0.88);
+      --glass-slider-border: rgba(15, 23, 42, 0.08);
+      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --comment-ink: #b91c1c;
+      --danger-ink: #dc2626;
     }
 
     * {
@@ -38,159 +77,129 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: var(--font);
-      color: var(--ink);
+      padding: 0;
       background: var(--bg);
-      line-height: 1.5;
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.45;
+      min-height: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 24px);
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 38px);
     }
 
-    .app-header {
-      background: var(--ink);
-      color: #ffffff;
-      padding: var(--space-4) var(--space-6);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    body.has-timer {
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 118px);
     }
 
-    .header-inner {
-      max-width: 720px;
+    .app-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: var(--space-4);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .top-bar-inner {
+      max-width: 640px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-3);
-      flex-wrap: wrap;
+      min-height: 36px;
     }
 
-    .app-title {
+    .page-title {
       margin: 0;
       font-size: 20px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .app-subtitle {
-      margin: 2px 0 0;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    .status-pill {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      white-space: nowrap;
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: var(--space-6) var(--space-4);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-6);
+    .badge-brand {
+      background: var(--brand-soft);
+      color: var(--comment-ink);
+      border-color: var(--brand-border);
     }
 
+    /* Cards & Sections */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: var(--space-6);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
     }
 
-    .section-title {
-      margin: 0 0 var(--space-4);
+    .section-heading {
+      margin: 0 0 var(--space-3);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .card-title {
+      margin: 0;
       font-size: 17px;
       font-weight: 600;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: var(--space-3);
-      align-items: end;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .form-field-full {
-        grid-column: 1 / -1;
-      }
-      .form-submit-cell {
-        grid-column: 1 / -1;
-      }
-      .form-submit-cell .btn {
-        width: 100%;
-      }
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 13px;
-      font-weight: 500;
+    .muted-text {
       color: var(--muted);
-    }
-
-    .input {
-      font: inherit;
-      font-size: 16px; /* Verhindert Auto-Zoom in iOS Safari */
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--ink);
-      width: 100%;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .input:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-    }
-
-    .form-error {
-      margin-top: var(--space-2);
       font-size: 13px;
-      color: var(--danger);
-      display: none;
     }
 
-    .form-error.visible {
-      display: block;
-    }
-
+    /* Buttons */
     .btn {
       font: inherit;
       font-size: 14px;
       font-weight: 600;
       padding: 11px 16px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: var(--space-2);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      gap: 8px;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .btn:active {
-      transform: translateY(1px);
+      transform: scale(0.98);
     }
 
     .btn:focus-visible {
@@ -200,7 +209,7 @@
 
     .btn-primary {
       background: var(--brand);
-      color: var(--brand-ink);
+      color: #ffffff;
     }
 
     .btn-primary:hover {
@@ -208,464 +217,3919 @@
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--ink);
       border-color: var(--border);
     }
 
     .btn-secondary:hover {
-      background: var(--bg);
+      filter: brightness(0.95);
     }
 
-    .btn-danger-ghost {
+    .btn-ghost {
       background: transparent;
       color: var(--muted);
-      padding: 6px 10px;
+      padding: 8px 10px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.14);
+      color: var(--danger-ink);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-lg {
+      padding: 14px 20px;
+      font-size: 16px;
+    }
+
+    /* Inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: var(--space-3);
+    }
+
+    .field label {
       font-size: 13px;
       font-weight: 500;
+      color: var(--ink-secondary);
     }
 
-    .btn-danger-ghost:hover {
-      background: var(--danger-bg);
-      color: var(--danger);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: var(--space-6) var(--space-4);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    th {
-      text-align: left;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    td {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ex-name {
-      font-weight: 600;
+    .input, .select, .textarea {
+      font: inherit;
+      font-size: 16px; /* prevents iOS zoom */
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
       color: var(--ink);
+      width: 100%;
     }
 
-    .timer-row {
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: var(--space-3);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      margin: 0;
+    }
+
+    /* Pills / Segmented Selectors */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .pill {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* Day Selection Cards on Start Screen */
+    .day-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .day-option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      color: var(--ink);
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-4);
+      gap: var(--space-3);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .day-option.active {
+      border-color: var(--brand);
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    .day-option-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .timer-display {
-      font-size: 32px;
+    .day-option-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .preview-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .preview-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .preview-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Active Workout (StrongLifts Style) */
+    .exercise-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      cursor: pointer;
+      padding-bottom: var(--space-2);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .ex-header:active {
+      opacity: 0.75;
+    }
+
+    .ex-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ex-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ex-specs {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-specs .chevron {
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .gym-inline-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .gym-inline-label {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .last-time-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .last-time-comment {
+      color: var(--ink-secondary);
+      font-style: italic;
+    }
+
+    .ex-comment-preview {
+      font-size: 12px;
+      color: var(--comment-ink);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: var(--space-3);
+      cursor: pointer;
+    }
+
+    .sets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .set-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 52px;
+    }
+
+    .set-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .set-circle:active {
+      transform: scale(0.92);
+    }
+
+    .set-circle.done {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.35);
+    }
+
+    .set-circle.add-set {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .set-circle.add-set:hover {
+      border-color: var(--ink-secondary);
+      color: var(--ink);
+    }
+
+    .set-weight-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--comment-ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+
+    /* Floating Rest Timer (StrongLifts Style) */
+    .timer-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+      width: calc(100% - 28px);
+      max-width: 612px;
+      z-index: 40;
+      background: var(--timer-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: none;
+    }
+
+    .timer-bar.visible {
+      display: block;
+    }
+
+    .timer-bar.reached {
+      border-color: var(--brand);
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: 8px;
+    }
+
+    .timer-main-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .timer-elapsed {
+      font-size: 22px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    .timer-display.done {
-      color: var(--brand);
+    .timer-bar.reached .timer-elapsed {
+      color: var(--danger-ink);
     }
 
-    .timer-hint {
-      margin: var(--space-2) 0 0;
+    .timer-target {
       font-size: 13px;
       color: var(--muted);
     }
 
-    .timer-actions {
+    .timer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-track {
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    /* Plan Editor & Drag-and-Drop */
+    .plan-ex-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-ex-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .plan-ex-item:last-child {
+      border-bottom: none;
+    }
+
+    .plan-ex-item.is-dragging {
+      background: var(--surface-2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      border-color: var(--brand);
+      position: relative;
+      z-index: 10;
+      opacity: 0.96;
+    }
+
+    .plan-ex-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drag-handle {
+      width: 28px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .drag-handle svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .plan-ex-info {
+      min-width: 0;
+    }
+
+    .plan-ex-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .plan-ex-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .icon-btn.danger:hover {
+      background: var(--brand-soft);
+      color: var(--danger-ink);
+      border-color: var(--brand-border);
+    }
+
+    /* Calendar (Diary) */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-3);
+    }
+
+    .cal-month-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekday {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 0;
+      text-transform: uppercase;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .cal-cell.empty {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.today {
+      border-color: var(--border);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cal-cell.has-workout {
+      background: var(--brand-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .cal-cell.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .cal-cell.selected .cal-dot {
+      background: #ffffff;
+    }
+
+    .log-ex-block {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .log-ex-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-sets-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .log-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-chip.done {
+      background: var(--brand-soft);
+      color: var(--comment-ink);
+      border: 1px solid var(--brand-border);
+    }
+
+    /* Settings Segmented Control & Toggle Rows */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .segmented-control.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:first-of-type {
+      padding-top: 2px;
+    }
+
+    .setting-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .setting-info {
+      min-width: 0;
+    }
+
+    .setting-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    .switch input:focus-visible + .switch-track {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* iOS Liquid Glass Floating Slider Bottom Navigation */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      z-index: 50;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      max-width: 500px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .bottom-nav-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .nav-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 25%;
+      border-radius: 999px;
+      background: var(--glass-slider-bg);
+      border: 1px solid var(--glass-slider-border);
+      box-shadow: inset 0 1px 1px var(--glass-highlight), 0 4px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-slider.is-sliding {
+      transition: none;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 2px;
+      border-radius: 999px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 0.18s ease, transform 0.12s ease;
+    }
+
+    .nav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active {
+      color: var(--brand);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: var(--space-3);
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: var(--space-5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-actions {
       display: flex;
       gap: var(--space-2);
+      margin-top: var(--space-4);
+      justify-content: flex-end;
       flex-wrap: wrap;
     }
 
-    .info-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 14px;
+    .empty-box {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
       color: var(--muted);
+      font-size: 14px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: var(--space-4) 0;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      color: #86efac;
+      margin-top: var(--space-2);
+    }
+
+    .error-msg {
+      font-size: 13px;
+      color: #f87171;
+      margin-top: var(--space-2);
+    }
+
+    /* Progression Controls in Finish Modal */
+    .prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: var(--space-3);
+    }
+
+    .prog-item {
+      padding: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .prog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .prog-ex-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .prog-badge-ok {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .prog-badge-ok {
+      color: #15803d;
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .prog-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .prog-seg-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .prog-seg-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .prog-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .prog-step-row input {
+      width: 92px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+
+    .prog-preview {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .past-ex-row {
+      padding: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .past-ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Quick Weight Step Pills */
+    .quick-step-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .quick-step-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .quick-step-btn:hover,
+    .quick-step-btn.active {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+      color: var(--comment-ink);
+    }
+
+    /* Compact Exercise History Text List */
+    .ex-history-list {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      margin-top: 8px;
     }
 
-    .info-list strong {
-      color: var(--ink);
+    .ex-history-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-history-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .ex-history-reps {
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ex-history-note {
+      color: var(--comment-ink);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .session-note-box {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: var(--space-3);
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div>
-        <h1 class="app-title">Trainingsplan</h1>
-        <p class="app-subtitle">Technisches Minimalbeispiel für iPhone 15 (PWA)</p>
-      </div>
-      <span id="storage-status" class="status-pill">Speicher wird geprüft…</span>
-    </div>
+  <header class="top-bar">
+    <div class="top-bar-inner" id="top-bar-content"></div>
   </header>
 
-  <main class="container">
-    <!-- 1. Übung eintragen & lokal speichern -->
-    <section class="card" aria-labelledby="heading-plan">
-      <h2 id="heading-plan" class="section-title">Trainingsplan (Lokaler Speicher)</h2>
-      <form id="exercise-form" novalidate>
-        <div class="form-grid">
-          <div class="field form-field-full">
-            <label for="ex-name">Übung</label>
-            <input id="ex-name" class="input" type="text" placeholder="z. B. Bankdrücken" required autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="ex-sets">Sätze × Wdh.</label>
-            <input id="ex-sets" class="input" type="text" placeholder="z. B. 3 × 8" required autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="ex-weight">Gewicht (kg)</label>
-            <input id="ex-weight" class="input" type="number" step="0.5" min="0" placeholder="z. B. 80" required>
-          </div>
-          <div class="form-submit-cell">
-            <button type="submit" class="btn btn-primary">Hinzufügen</button>
-          </div>
-        </div>
-        <div id="form-error" class="form-error" role="alert">Bitte fülle alle Felder gültig aus.</div>
-      </form>
+  <main class="app-shell" id="app-main"></main>
 
-      <div style="margin-top: var(--space-6);">
-        <div id="empty-state" class="empty-state">
-          Noch keine Übungen im Trainingsplan. Füge oben deine erste Übung hinzu, um die lokale Speicherung zu testen.
-        </div>
-        <div id="table-container" class="table-wrap" style="display: none;">
-          <table>
-            <thead>
-              <tr>
-                <th>Übung</th>
-                <th>Sätze × Wdh.</th>
-                <th class="num">Gewicht</th>
-                <th class="num">Aktion</th>
-              </tr>
-            </thead>
-            <tbody id="exercise-tbody"></tbody>
-          </table>
-        </div>
+  <!-- Floating Rest Timer Bar -->
+  <div id="rest-timer-bar" class="timer-bar" role="region" aria-label="Pausen-Timer">
+    <div class="timer-top">
+      <div class="timer-main-text">
+        <span id="timer-elapsed" class="timer-elapsed">0m00s</span>
+        <span id="timer-target" class="timer-target">Pause 2:00</span>
       </div>
-    </section>
+      <button type="button" id="timer-close-btn" class="timer-close" aria-label="Timer schließen">&times;</button>
+    </div>
+    <div class="timer-track">
+      <div id="timer-fill" class="timer-fill"></div>
+    </div>
+  </div>
 
-    <!-- 2. Zeitstempel-basierter Pausen-Timer (iOS Hintergrund-Test) -->
-    <section class="card" aria-labelledby="heading-timer">
-      <h2 id="heading-timer" class="section-title">Pausen-Timer (Zeitstempel-Logik)</h2>
-      <div class="timer-row">
-        <div id="timer-readout" class="timer-display" aria-live="polite">01:30</div>
-        <div class="timer-actions">
-          <button type="button" id="timer-60" class="btn btn-secondary">60 Sek. starten</button>
-          <button type="button" id="timer-90" class="btn btn-primary">90 Sek. starten</button>
-          <button type="button" id="timer-reset" class="btn btn-secondary">Stopp / Reset</button>
-        </div>
+  <!-- Bottom Tab Navigation (iOS Liquid Glass Slider) -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptnavigation">
+      <div class="bottom-nav-inner" id="bottom-nav-inner">
+        <div class="nav-slider" id="nav-slider" aria-hidden="true"></div>
+        <button type="button" class="nav-btn active" data-tab="workout" data-index="0">
+          <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+          <span>Training</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="plan" data-index="1">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Plan</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="diary" data-index="2">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Tagebuch</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="settings" data-index="3">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Einstellungen</span>
+        </button>
       </div>
-      <p id="timer-status-text" class="timer-hint">
-        Berechnet die Restzeit anhand der Systemuhrzeit (<code>Date.now()</code>), sodass der Timer auch nach dem Sperren des iPhone-Displays exakt weiterläuft.
-      </p>
-    </section>
+    </nav>
+  </div>
 
-    <!-- 3. Kurzanleitung für den Test auf dem iPhone 15 -->
-    <section class="card" aria-labelledby="heading-howto">
-      <h2 id="heading-howto" class="section-title">So testest du diese Datei auf deinem iPhone 15</h2>
-      <ol class="info-list">
-        <li>Lade diese App oben rechts über das <strong>Download-Symbol</strong> als einzelne <code>index.html</code>-Datei herunter.</li>
-        <li>Lege die Datei z. B. auf GitHub Pages (für vollständige Home-Bildschirm-Installation) oder öffne sie zum ersten Schnelltest lokal auf dem iPhone.</li>
-        <li>In Safari über <strong>Teilen → Zum Home-Bildschirm</strong> angelegt, startet diese Datei dank integriertem App-Manifest im Vollbildmodus ohne Browser-Leiste.</li>
-      </ol>
-    </section>
-  </main>
+  <!-- Universal Modal Sheet -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="modal-sheet"></div>
+  </div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'pwa_minimal_training_plan_v1';
-      const TIMER_KEY = 'pwa_minimal_timer_end_v1';
+      const STORAGE_KEY = 'trainingsplan_pwa_data_v1';
 
-      const form = document.getElementById('exercise-form');
-      const nameInput = document.getElementById('ex-name');
-      const setsInput = document.getElementById('ex-sets');
-      const weightInput = document.getElementById('ex-weight');
-      const formError = document.getElementById('form-error');
-      const emptyState = document.getElementById('empty-state');
-      const tableContainer = document.getElementById('table-container');
-      const tbody = document.getElementById('exercise-tbody');
-      const storageStatus = document.getElementById('storage-status');
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      }
 
-      let exercises = [];
-      let storageAvailable = false;
+      function createInitialState() {
+        const gymPagId = 'gym_pag';
+        const dayLegsId = 'day_beine';
+        const dayPushId = 'day_brust_schulter';
+        const dayBackId = 'day_ruecken';
 
-      // Prüfe LocalStorage Verfügbarkeit (funktioniert auf dem iPhone dauerhaft, im Sandbox-Preview ggf. In-Memory)
-      function initStorage() {
-        try {
-          const testKey = '__storage_test__';
-          window.localStorage.setItem(testKey, '1');
-          window.localStorage.removeItem(testKey);
-          storageAvailable = true;
-          storageStatus.textContent = 'Lokaler Speicher aktiv';
-        } catch (e) {
-          storageAvailable = false;
-          storageStatus.textContent = 'Vorschau-Speicher (Arbeitsspeicher)';
+        return {
+          gyms: [
+            { id: gymPagId, name: 'PAG' }
+          ],
+          days: [
+            { id: dayLegsId, name: 'Beine' },
+            { id: dayPushId, name: 'Brust & Schulter' },
+            { id: dayBackId, name: 'Rücken' }
+          ],
+          // plans[gymId][dayId] = [ { id, name, sets, reps, weight, restSec } ]
+          plans: {
+            [gymPagId]: {
+              [dayLegsId]: [
+                { id: 'ex_beinpresse', name: 'Beinpresse', sets: 4, reps: 8, weight: 0, restSec: 150 },
+                { id: 'ex_rum_kh', name: 'Rum. Kreuzheb.', sets: 3, reps: 10, weight: 0, restSec: 120 },
+                { id: 'ex_beinstrecker', name: 'Beinstrecker', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_waden', name: 'Waden', sets: 3, reps: 12, weight: 0, restSec: 90 }
+              ],
+              [dayPushId]: [
+                { id: 'ex_bankdruecken', name: 'Bankdrücken', sets: 7, reps: 5, weight: 0, restSec: 150, noteHint: '4+3×5' },
+                { id: 'ex_schulterdruecken', name: 'Schulterdrücken', sets: 3, reps: 8, weight: 0, restSec: 120 },
+                { id: 'ex_kh_schraeg', name: 'KH-Schrägbank', sets: 3, reps: 8, weight: 0, restSec: 120 },
+                { id: 'ex_butterfly', name: 'Butterfly', sets: 3, reps: 12, weight: 0, restSec: 90 }
+              ],
+              [dayBackId]: [
+                { id: 'ex_klimmzug', name: 'Klimmzug', sets: 3, reps: 10, weight: 0, restSec: 120 },
+                { id: 'ex_latzug', name: 'Latzug', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_rudern', name: 'Rudern', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_bizeps_trizeps', name: 'Bizeps/Trizeps', sets: 3, reps: 12, weight: 0, restSec: 90 }
+              ]
+            }
+          },
+          activeWorkout: null,
+          // history: [ { id, dateISO ('YYYY-MM-DD'), startedAt, finishedAt, gymId, gymName, dayId, dayName, exercises: [...] } ]
+          history: [],
+          restTimer: null, // { startedAt: number, targetSec: number, chimePlayed?: boolean }
+          settings: {
+            theme: 'dark',
+            defaultRestSec: 120,
+            keepAwake: true,
+            timerSound: true
+          }
+        };
+      }
+
+      let state = null;
+      let currentTab = 'workout';
+      let selectedStartGymId = null;
+      let selectedStartDayId = null;
+      let selectedPlanGymId = null;
+      let diaryMonthDate = new Date();
+      diaryMonthDate.setDate(1);
+      let selectedDiaryDateISO = toLocalDateISO(new Date());
+      let timerInterval = null;
+      let wakeLockSentinel = null;
+      let audioCtx = null;
+
+      function ensureSettings() {
+        if (!state.settings || typeof state.settings !== 'object') {
+          state.settings = {};
+        }
+        if (state.settings.theme !== 'light' && state.settings.theme !== 'dark') {
+          state.settings.theme = 'dark';
+        }
+        if (![90, 120, 150].includes(Number(state.settings.defaultRestSec))) {
+          state.settings.defaultRestSec = 120;
+        }
+        if (typeof state.settings.keepAwake !== 'boolean') {
+          state.settings.keepAwake = true;
+        }
+        if (typeof state.settings.timerSound !== 'boolean') {
+          state.settings.timerSound = true;
         }
       }
 
-      function loadExercises() {
-        if (!storageAvailable) return;
+      function getDefaultRestSec() {
+        ensureSettings();
+        return Number(state.settings.defaultRestSec) || 120;
+      }
+
+      function applyTheme() {
+        ensureSettings();
+        const theme = state.settings.theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#f2f2f7' : '#000000');
+        }
+      }
+
+      // Screen Wake Lock (keeps iPhone display awake during active workout)
+      async function syncWakeLock() {
+        ensureSettings();
+        const shouldLock = Boolean(state.activeWorkout && state.settings.keepAwake && document.visibilityState === 'visible');
+        if (!('wakeLock' in navigator) || !navigator.wakeLock) return;
+
+        if (shouldLock) {
+          if (!wakeLockSentinel) {
+            try {
+              wakeLockSentinel = await navigator.wakeLock.request('screen');
+              wakeLockSentinel.addEventListener('release', function () {
+                wakeLockSentinel = null;
+              });
+            } catch (e) {
+              wakeLockSentinel = null;
+            }
+          }
+        } else if (wakeLockSentinel) {
+          try {
+            await wakeLockSentinel.release();
+          } catch (e) {}
+          wakeLockSentinel = null;
+        }
+      }
+
+      // Subtle Web Audio API chime at end of rest timer (does not pause background music)
+      function unlockAudioContext() {
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) return null;
+          if (!audioCtx) {
+            audioCtx = new AudioCtor();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTimerEndChime() {
+        const ctx = unlockAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const notes = [880, 1174.66]; // A5 -> D6 subtle chime
+          notes.forEach(function (freq, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.16);
+
+            gain.gain.setValueAtTime(0.0001, now + i * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.22);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.16);
+            osc.stop(now + i * 0.16 + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      // Persistence helpers
+      function loadState() {
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed)) {
-              exercises = parsed;
+            if (parsed && Array.isArray(parsed.gyms) && Array.isArray(parsed.days) && parsed.plans) {
+              state = parsed;
+              if (!Array.isArray(state.history)) state.history = [];
+              ensureSettings();
+              return;
             }
           }
-        } catch (e) {
-          exercises = [];
-        }
+        } catch (e) {}
+        state = createInitialState();
+        ensureSettings();
       }
 
-      function saveExercises() {
-        if (!storageAvailable) return;
+      function saveState() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises));
-        } catch (e) {
-          // Ignorieren falls Speicher voll oder blockiert
-        }
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
       }
 
-      function formatWeight(val) {
-        const num = Number(val);
-        if (Number.isNaN(num)) return '0 kg';
+      // Formatting helpers
+      function toLocalDateISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatDateDE(dateISO) {
+        if (!dateISO) return '';
+        const parts = dateISO.split('-');
+        if (parts.length !== 3) return dateISO;
+        return parts[2] + '.' + parts[1] + '.' + parts[0];
+      }
+
+      function formatShortDateDE(dateISO) {
+        if (!dateISO) return '';
+        const parts = dateISO.split('-');
+        if (parts.length !== 3) return dateISO;
+        return parts[2] + '.' + parts[1] + '.';
+      }
+
+      function formatWeight(w) {
+        const num = Number(w) || 0;
         return num.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' kg';
       }
 
-      function renderExercises() {
-        tbody.innerHTML = '';
-        if (exercises.length === 0) {
-          emptyState.style.display = 'block';
-          tableContainer.style.display = 'none';
-          return;
-        }
+      function formatRest(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return m + ':' + String(rem).padStart(2, '0') + ' min';
+      }
 
-        emptyState.style.display = 'none';
-        tableContainer.style.display = 'block';
+      function formatElapsed(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return m + 'm' + String(rem).padStart(2, '0') + 's';
+      }
 
-        exercises.forEach(function (item) {
-          const tr = document.createElement('tr');
+      function escapeHTML(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-          const tdName = document.createElement('td');
-          tdName.className = 'ex-name';
-          tdName.textContent = item.name;
+      // Smart suggestion: Day furthest in the past (or never trained)
+      function getSuggestedDayId() {
+        if (!state.days.length) return null;
+        let bestDayId = state.days[0].id;
+        let oldestTime = Infinity;
 
-          const tdSets = document.createElement('td');
-          tdSets.textContent = item.sets;
-
-          const tdWeight = document.createElement('td');
-          tdWeight.className = 'num';
-          tdWeight.textContent = formatWeight(item.weight);
-
-          const tdAction = document.createElement('td');
-          tdAction.className = 'num';
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn-danger-ghost';
-          delBtn.textContent = 'Entfernen';
-          delBtn.addEventListener('click', function () {
-            removeExercise(item.id);
+        state.days.forEach(function (day, idx) {
+          let lastTime = -Infinity;
+          state.history.forEach(function (entry) {
+            if (entry.dayId === day.id) {
+              const t = entry.finishedAt || new Date(entry.dateISO + 'T12:00:00').getTime();
+              if (t > lastTime) lastTime = t;
+            }
           });
-          tdAction.appendChild(delBtn);
-
-          tr.appendChild(tdName);
-          tr.appendChild(tdSets);
-          tr.appendChild(tdWeight);
-          tr.appendChild(tdAction);
-          tbody.appendChild(tr);
+          // Never trained => treat as very old, preserving plan order via tiny offset
+          const score = lastTime === -Infinity ? -1e15 + idx : lastTime;
+          if (score < oldestTime) {
+            oldestTime = score;
+            bestDayId = day.id;
+          }
         });
+        return bestDayId;
       }
 
-      function removeExercise(id) {
-        exercises = exercises.filter(function (item) {
-          return item.id !== id;
+      function getLastTrainedDateForDay(dayId) {
+        let latest = null;
+        state.history.forEach(function (entry) {
+          if (entry.dayId === dayId) {
+            if (!latest || entry.dateISO > latest) latest = entry.dateISO;
+          }
         });
-        saveExercises();
-        renderExercises();
+        return latest;
       }
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = nameInput.value.trim();
-        const sets = setsInput.value.trim();
-        const weightRaw = weightInput.value.trim();
-        const weight = parseFloat(weightRaw);
-
-        if (!name || !sets || weightRaw === '' || Number.isNaN(weight) || weight < 0) {
-          formError.classList.add('visible');
-          return;
+      function getLastTimeInfoForExercise(exName, gymId) {
+        // Find most recent history entry containing this exercise (prefer same gym, fallback any gym)
+        const sorted = state.history.slice().sort(function (a, b) {
+          return (b.finishedAt || 0) - (a.finishedAt || 0);
+        });
+        let fallback = null;
+        for (let i = 0; i < sorted.length; i++) {
+          const h = sorted[i];
+          const found = (h.exercises || []).find(function (e) {
+            return e.name.trim().toLowerCase() === exName.trim().toLowerCase();
+          });
+          if (found) {
+            const doneSets = (found.sets || []).filter(function (s) { return s.done; });
+            if (doneSets.length > 0) {
+              const summary = {
+                dateISO: h.dateISO,
+                gymName: h.gymName,
+                weight: found.weight,
+                comment: (found.comment || '').trim(),
+                repsList: doneSets.map(function (s) {
+                  if (s.weight != null && s.weight !== found.weight) {
+                    return s.reps + ' (' + formatWeight(s.weight) + ')';
+                  }
+                  return String(s.reps);
+                })
+              };
+              if (h.gymId === gymId) return summary;
+              if (!fallback) fallback = summary;
+            }
+          }
         }
+        return fallback;
+      }
 
-        formError.classList.remove('visible');
-
-        exercises.push({
-          id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 6),
-          name: name,
-          sets: sets,
-          weight: weight
+      function getExerciseHistoryList(exName, limit) {
+        const target = (exName || '').trim().toLowerCase();
+        if (!target) return [];
+        const sorted = state.history.slice().sort(function (a, b) {
+          return (b.finishedAt || 0) - (a.finishedAt || 0);
         });
+        const results = [];
+        for (let i = 0; i < sorted.length && results.length < (limit || 5); i++) {
+          const h = sorted[i];
+          const found = (h.exercises || []).find(function (e) {
+            return (e.name || '').trim().toLowerCase() === target;
+          });
+          if (found) {
+            const doneSets = (found.sets || []).filter(function (s) { return s.done; });
+            if (doneSets.length > 0) {
+              results.push({
+                dateISO: h.dateISO,
+                gymName: h.gymName || '',
+                weight: found.weight,
+                comment: (found.comment || '').trim(),
+                repsList: doneSets.map(function (s) {
+                  if (s.weight != null && s.weight !== found.weight) {
+                    return s.reps + ' (' + formatWeight(s.weight) + ')';
+                  }
+                  return String(s.reps);
+                })
+              });
+            }
+          }
+        }
+        return results;
+      }
 
-        saveExercises();
-        renderExercises();
+      function getAllKnownExerciseNames() {
+        const seen = {};
+        const names = [];
+        Object.keys(state.plans || {}).forEach(function (gId) {
+          const dayMap = state.plans[gId] || {};
+          Object.keys(dayMap).forEach(function (dId) {
+            (dayMap[dId] || []).forEach(function (ex) {
+              const n = (ex.name || '').trim();
+              if (n && !seen[n.toLowerCase()]) {
+                seen[n.toLowerCase()] = true;
+                names.push(n);
+              }
+            });
+          });
+        });
+        return names.sort(function (a, b) { return a.localeCompare(b, 'de'); });
+      }
 
-        nameInput.value = '';
-        setsInput.value = '';
-        weightInput.value = '';
-        nameInput.focus();
+      // Modal management
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalSheet = document.getElementById('modal-sheet');
+
+      function openModal(html, onReady) {
+        modalSheet.innerHTML = html;
+        modalBackdrop.classList.add('open');
+        if (typeof onReady === 'function') onReady(modalSheet);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalSheet.innerHTML = '';
+      }
+
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
       });
 
-      // Zeitstempel-basierter Pausen-Timer
-      const timerReadout = document.getElementById('timer-readout');
-      const timerStatusText = document.getElementById('timer-status-text');
-      const btn60 = document.getElementById('timer-60');
-      const btn90 = document.getElementById('timer-90');
-      const btnReset = document.getElementById('timer-reset');
+      // Rest Timer (Count-up using Date.now())
+      const timerBarEl = document.getElementById('rest-timer-bar');
+      const timerElapsedEl = document.getElementById('timer-elapsed');
+      const timerTargetEl = document.getElementById('timer-target');
+      const timerFillEl = document.getElementById('timer-fill');
+      const timerCloseBtn = document.getElementById('timer-close-btn');
 
-      let targetEndTime = null;
-      let timerInterval = null;
-      let defaultSeconds = 90;
-
-      function formatSeconds(totalSec) {
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      function startRestTimer(targetSec) {
+        unlockAudioContext();
+        state.restTimer = {
+          startedAt: Date.now(),
+          targetSec: Math.max(10, Number(targetSec) || getDefaultRestSec()),
+          chimePlayed: false
+        };
+        saveState();
+        syncRestTimerUI();
       }
 
-      function saveTimerEnd(timestamp) {
-        if (!storageAvailable) return;
-        try {
-          if (timestamp) {
-            window.localStorage.setItem(TIMER_KEY, String(timestamp));
-          } else {
-            window.localStorage.removeItem(TIMER_KEY);
+      function stopRestTimer() {
+        state.restTimer = null;
+        saveState();
+        syncRestTimerUI();
+      }
+
+      function updateRestTimerTick() {
+        if (!state.restTimer || !state.activeWorkout) return;
+        const elapsedSec = Math.max(0, (Date.now() - state.restTimer.startedAt) / 1000);
+        const target = state.restTimer.targetSec;
+        timerElapsedEl.textContent = formatElapsed(elapsedSec);
+        timerTargetEl.textContent = 'Pause ' + formatRest(target);
+        const pct = Math.min(100, (elapsedSec / target) * 100);
+        timerFillEl.style.width = pct + '%';
+        if (elapsedSec >= target) {
+          timerBarEl.classList.add('reached');
+          if (!state.restTimer.chimePlayed) {
+            state.restTimer.chimePlayed = true;
+            saveState();
+            ensureSettings();
+            if (state.settings.timerSound) {
+              playTimerEndChime();
+            }
           }
-        } catch (e) {}
+        } else {
+          timerBarEl.classList.remove('reached');
+        }
       }
 
-      function updateTimerTick() {
-        if (!targetEndTime) return;
-        const now = Date.now();
-        const diffMs = targetEndTime - now;
-
-        if (diffMs <= 0) {
+      function syncRestTimerUI() {
+        if (timerInterval) {
           clearInterval(timerInterval);
           timerInterval = null;
-          targetEndTime = null;
-          saveTimerEnd(null);
-          timerReadout.textContent = '00:00';
-          timerReadout.classList.add('done');
-          timerStatusText.textContent = 'Pause beendet! Bereit für den nächsten Satz.';
+        }
+        if (state.restTimer && state.activeWorkout && currentTab === 'workout') {
+          timerBarEl.classList.add('visible');
+          document.body.classList.add('has-timer');
+          updateRestTimerTick();
+          timerInterval = setInterval(updateRestTimerTick, 250);
+        } else {
+          timerBarEl.classList.remove('visible');
+          document.body.classList.remove('has-timer');
+        }
+      }
+
+      timerCloseBtn.addEventListener('click', stopRestTimer);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          updateRestTimerTick();
+        }
+        syncWakeLock();
+      });
+
+      // Navigation (iOS Liquid Glass Slider)
+      const tabOrder = ['workout', 'plan', 'diary', 'settings'];
+      const navButtons = document.querySelectorAll('.nav-btn');
+      const navInner = document.getElementById('bottom-nav-inner');
+      const navSlider = document.getElementById('nav-slider');
+
+      function updateNavSlider(tabName, customPercent) {
+        if (!navSlider) return;
+        if (typeof customPercent === 'number') {
+          navSlider.style.transform = 'translateX(' + customPercent + '%)';
+          return;
+        }
+        const idx = Math.max(0, tabOrder.indexOf(tabName));
+        navSlider.style.transform = 'translateX(' + (idx * 100) + '%)';
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTab = btn.getAttribute('data-tab');
+          render();
+        });
+      });
+
+      // Interactive slide gesture across the Liquid Glass bar
+      if (navInner && navSlider) {
+        let isSlidingNav = false;
+        let slideMoved = false;
+        let slideStartX = 0;
+
+        navInner.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          isSlidingNav = true;
+          slideMoved = false;
+          slideStartX = e.clientX;
+        });
+
+        navInner.addEventListener('pointermove', function (e) {
+          if (!isSlidingNav) return;
+          if (!slideMoved && Math.abs(e.clientX - slideStartX) < 10) return;
+          if (!slideMoved) {
+            slideMoved = true;
+            navSlider.classList.add('is-sliding');
+          }
+          const rect = navInner.getBoundingClientRect();
+          const slotW = rect.width / tabOrder.length;
+          const relX = Math.max(0, Math.min(rect.width - slotW, e.clientX - rect.left - slotW / 2));
+          const pct = (relX / slotW) * 100;
+          updateNavSlider(currentTab, pct);
+
+          const hoverIdx = Math.max(0, Math.min(tabOrder.length - 1, Math.floor((e.clientX - rect.left) / slotW)));
+          const hoverTab = tabOrder[hoverIdx];
+          if (hoverTab && hoverTab !== currentTab) {
+            currentTab = hoverTab;
+            navButtons.forEach(function (b) {
+              b.classList.toggle('active', b.getAttribute('data-tab') === currentTab);
+            });
+          }
+        });
+
+        function endNavSlide() {
+          if (!isSlidingNav) return;
+          isSlidingNav = false;
+          navSlider.classList.remove('is-sliding');
+          if (slideMoved) {
+            slideMoved = false;
+            render();
+          }
+        }
+
+        navInner.addEventListener('pointerup', endNavSlide);
+        navInner.addEventListener('pointercancel', endNavSlide);
+        window.addEventListener('pointerup', endNavSlide);
+      }
+
+      function render() {
+        applyTheme();
+
+        navButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === currentTab);
+        });
+        updateNavSlider(currentTab);
+
+        // Ensure valid selections
+        if (!selectedStartGymId || !state.gyms.some(function (g) { return g.id === selectedStartGymId; })) {
+          selectedStartGymId = state.gyms[0] ? state.gyms[0].id : null;
+        }
+        if (!selectedStartDayId || !state.days.some(function (d) { return d.id === selectedStartDayId; })) {
+          selectedStartDayId = getSuggestedDayId();
+        }
+        if (!selectedPlanGymId || !state.gyms.some(function (g) { return g.id === selectedPlanGymId; })) {
+          selectedPlanGymId = state.gyms[0] ? state.gyms[0].id : null;
+        }
+
+        if (currentTab === 'workout') {
+          if (state.activeWorkout) {
+            renderActiveWorkout();
+          } else {
+            renderWorkoutStart();
+          }
+        } else if (currentTab === 'plan') {
+          renderPlanView();
+        } else if (currentTab === 'diary') {
+          renderDiaryView();
+        } else if (currentTab === 'settings') {
+          renderSettingsView();
+        }
+
+        syncRestTimerUI();
+        syncWakeLock();
+      }
+
+      // =========================================================
+      // TAB 1A: WORKOUT START SCREEN
+      // =========================================================
+      function renderWorkoutStart() {
+        const topBar = document.getElementById('top-bar-content');
+        const main = document.getElementById('app-main');
+        const suggestedDayId = getSuggestedDayId();
+
+        topBar.innerHTML = '<h1 class="page-title">Aktuelles Training</h1>' +
+          '<span class="badge">Bereit</span>';
+
+        if (!state.gyms.length || !state.days.length) {
+          main.innerHTML = '<div class="card"><div class="empty-box">Lege zuerst im Tab <strong>Trainingsplan</strong> mindestens ein Gym und einen Trainingstag an.</div></div>';
           return;
         }
 
-        const remainingSec = Math.ceil(diffMs / 1000);
-        timerReadout.textContent = formatSeconds(remainingSec);
-      }
+        const gymPills = state.gyms.map(function (g) {
+          const isActive = g.id === selectedStartGymId;
+          return '<button type="button" class="pill' + (isActive ? ' active' : '') + '" data-select-gym="' + escapeHTML(g.id) + '">' + escapeHTML(g.name) + '</button>';
+        }).join('');
 
-      function startTimer(seconds) {
-        defaultSeconds = seconds;
-        targetEndTime = Date.now() + seconds * 1000;
-        saveTimerEnd(targetEndTime);
-        timerReadout.classList.remove('done');
+        const dayCards = state.days.map(function (d) {
+          const isActive = d.id === selectedStartDayId;
+          const isSuggested = d.id === suggestedDayId;
+          const lastDate = getLastTrainedDateForDay(d.id);
+          const metaText = lastDate ? 'Zuletzt: ' + formatDateDE(lastDate) : 'Noch nie trainiert';
+          return '<button type="button" class="day-option' + (isActive ? ' active' : '') + '" data-select-day="' + escapeHTML(d.id) + '">' +
+            '<div>' +
+              '<div class="day-option-title">' +
+                '<span>' + escapeHTML(d.name) + '</span>' +
+                (isSuggested ? '<span class="badge badge-brand">Empfohlen</span>' : '') +
+              '</div>' +
+              '<div class="day-option-meta">' + escapeHTML(metaText) + '</div>' +
+            '</div>' +
+            '<span style="color: ' + (isActive ? 'var(--brand-hover)' : 'var(--muted)') + '; font-weight: 700;">' + (isActive ? '●' : '○') + '</span>' +
+          '</button>';
+        }).join('');
 
-        const endDate = new Date(targetEndTime);
-        const endTimeStr = endDate.toLocaleTimeString('de-DE', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit'
-        });
-        timerStatusText.textContent = 'Läuft bis ' + endTimeStr + ' Uhr (auch bei gesperrtem Bildschirm exakt).';
-
-        updateTimerTick();
-        if (timerInterval) clearInterval(timerInterval);
-        timerInterval = setInterval(updateTimerTick, 250);
-      }
-
-      function resetTimer() {
-        if (timerInterval) clearInterval(timerInterval);
-        timerInterval = null;
-        targetEndTime = null;
-        saveTimerEnd(null);
-        timerReadout.classList.remove('done');
-        timerReadout.textContent = formatSeconds(defaultSeconds);
-        timerStatusText.textContent = 'Berechnet die Restzeit anhand der Systemuhrzeit (Date.now()), sodass der Timer auch nach dem Sperren des iPhone-Displays exakt weiterläuft.';
-      }
-
-      btn60.addEventListener('click', function () {
-        startTimer(60);
-      });
-
-      btn90.addEventListener('click', function () {
-        startTimer(90);
-      });
-
-      btnReset.addEventListener('click', resetTimer);
-
-      // Wenn das iPhone entsperrt wird oder der Tab wieder sichtbar wird, sofort nachberechnen
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible' && targetEndTime) {
-          updateTimerTick();
+        const planExercises = (state.plans[selectedStartGymId] && state.plans[selectedStartGymId][selectedStartDayId]) || [];
+        let previewHTML = '';
+        if (planExercises.length === 0) {
+          previewHTML = '<div class="empty-box">Für diese Kombination sind noch keine Übungen hinterlegt.</div>';
+        } else {
+          previewHTML = '<ul class="preview-list">' + planExercises.map(function (ex) {
+            const setLabel = ex.noteHint ? ex.noteHint : (ex.sets + '×' + ex.reps);
+            return '<li>' +
+              '<span>' + escapeHTML(ex.name) + '</span>' +
+              '<span class="muted-text" style="font-variant-numeric: tabular-nums;">' + escapeHTML(setLabel) + ' · ' + escapeHTML(formatWeight(ex.weight)) + '</span>' +
+            '</li>';
+          }).join('') + '</ul>';
         }
-      });
 
-      // Initialisierung
-      initStorage();
-      loadExercises();
-      renderExercises();
+        main.innerHTML =
+          '<section class="card">' +
+            '<div class="gym-inline-row">' +
+              '<span class="gym-inline-label">GYM</span>' +
+              '<div class="pill-group">' + gymPills + '</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<div class="day-option-list">' + dayCards + '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<h2 class="section-heading">Übungen</h2>' +
+            previewHTML +
+          '</section>' +
+          '<button type="button" id="start-workout-btn" class="btn btn-primary btn-block btn-lg">Training starten</button>';
 
-      // Laufenden Timer wiederherstellen, falls Seite neu geladen wurde
-      if (storageAvailable) {
-        try {
-          const savedEnd = Number(window.localStorage.getItem(TIMER_KEY));
-          if (savedEnd && savedEnd > Date.now()) {
-            targetEndTime = savedEnd;
-            updateTimerTick();
-            timerInterval = setInterval(updateTimerTick, 250);
-          } else {
-            window.localStorage.removeItem(TIMER_KEY);
-          }
-        } catch (e) {}
+        main.querySelectorAll('[data-select-gym]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedStartGymId = btn.getAttribute('data-select-gym');
+            renderWorkoutStart();
+          });
+        });
+
+        main.querySelectorAll('[data-select-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedStartDayId = btn.getAttribute('data-select-day');
+            renderWorkoutStart();
+          });
+        });
+
+        document.getElementById('start-workout-btn').addEventListener('click', startNewWorkout);
       }
+
+      function startNewWorkout() {
+        const gym = state.gyms.find(function (g) { return g.id === selectedStartGymId; });
+        const day = state.days.find(function (d) { return d.id === selectedStartDayId; });
+        if (!gym || !day) return;
+
+        const templateList = (state.plans[gym.id] && state.plans[gym.id][day.id]) || [];
+        const exercises = templateList.map(function (ex) {
+          const setsArr = [];
+          const count = Math.max(1, Number(ex.sets) || 1);
+          const targetReps = Math.max(1, Number(ex.reps) || 1);
+          for (let i = 0; i < count; i++) {
+            setsArr.push({
+              done: false,
+              reps: targetReps,
+              weight: null // null => uses exercise default weight
+            });
+          }
+          return {
+            id: uid('wex'),
+            templateExId: ex.id,
+            name: ex.name,
+            targetReps: targetReps,
+            weight: Number(ex.weight) || 0,
+            restSec: Number(ex.restSec) || 120,
+            noteHint: ex.noteHint || '',
+            comment: '',
+            adHoc: false,
+            sets: setsArr
+          };
+        });
+
+        state.activeWorkout = {
+          id: uid('wo'),
+          dateISO: toLocalDateISO(new Date()),
+          startedAt: Date.now(),
+          gymId: gym.id,
+          gymName: gym.name,
+          dayId: day.id,
+          dayName: day.name,
+          sessionNote: '',
+          exercises: exercises
+        };
+        state.restTimer = null;
+        saveState();
+        render();
+      }
+
+      // =========================================================
+      // TAB 1B: ACTIVE WORKOUT (STRONGLIFTS STYLE)
+      // =========================================================
+      function renderActiveWorkout() {
+        const wo = state.activeWorkout;
+        const topBar = document.getElementById('top-bar-content');
+        const main = document.getElementById('app-main');
+
+        topBar.innerHTML =
+          '<div style="display:flex; align-items:center; gap:8px; min-width:0;">' +
+            '<h1 class="page-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHTML(wo.dayName) + '</h1>' +
+            '<span class="badge badge-brand">' + escapeHTML(wo.gymName) + '</span>' +
+          '</div>' +
+          '<button type="button" id="cancel-workout-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); white-space:nowrap;">Training Abbrechen</button>';
+
+        document.getElementById('cancel-workout-btn').addEventListener('click', confirmCancelWorkout);
+
+        let html = '';
+        if (wo.exercises.length === 0) {
+          html += '<div class="card"><div class="empty-box">Keine Übungen in diesem Training. Füge unten eine spontane Übung hinzu.</div></div>';
+        }
+
+        wo.exercises.forEach(function (ex, exIdx) {
+          const lastInfo = getLastTimeInfoForExercise(ex.name, wo.gymId);
+          const lastText = lastInfo
+            ? 'Letztes Mal (' + formatShortDateDE(lastInfo.dateISO) + '): ' + formatWeight(lastInfo.weight) + ' · ' + lastInfo.repsList.join(' / ')
+            : 'Letztes Mal: Noch kein Eintrag';
+          const lastCommentHTML = (lastInfo && lastInfo.comment)
+            ? '<span class="last-time-comment">Kommentar: „' + escapeHTML(lastInfo.comment) + '“</span>'
+            : '';
+
+          const setCountLabel = ex.sets.length + '×' + ex.targetReps;
+          const specsStr = setCountLabel + ' ' + formatWeight(ex.weight) + ', ' + formatRest(ex.restSec);
+
+          const circlesHTML = ex.sets.map(function (s, sIdx) {
+            const displayVal = s.done ? s.reps : ex.targetReps;
+            const customW = (s.weight != null && Number(s.weight) !== Number(ex.weight));
+            return '<div class="set-slot">' +
+              '<button type="button" class="set-circle' + (s.done ? ' done' : '') + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" aria-label="Satz ' + (sIdx + 1) + '">' +
+                escapeHTML(displayVal) +
+              '</button>' +
+              (customW ? '<span class="set-weight-tag">' + escapeHTML(formatWeight(s.weight)) + '</span>' : '') +
+            '</div>';
+          }).join('') +
+            '<div class="set-slot">' +
+              '<button type="button" class="set-circle add-set" data-add-set="' + exIdx + '" aria-label="Zusatzsatz hinzufügen">+</button>' +
+            '</div>';
+
+          html +=
+            '<article class="exercise-card">' +
+              '<div class="ex-header" data-edit-ex="' + exIdx + '">' +
+                '<div class="ex-title-wrap">' +
+                  '<div class="ex-name">' +
+                    '<span>' + escapeHTML(ex.name) + '</span>' +
+                    (ex.adHoc ? '<span class="badge">Spontan</span>' : '') +
+                    (ex.swapped ? '<span class="badge">Getauscht</span>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="ex-specs">' +
+                  '<span>' + escapeHTML(specsStr) + '</span>' +
+                  '<span class="chevron">&rsaquo;</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="last-time-bar">' +
+                '<span>' + escapeHTML(lastText) + '</span>' +
+                lastCommentHTML +
+              '</div>' +
+              (ex.comment
+                ? '<div class="ex-comment-preview" data-edit-ex="' + exIdx + '">Notiz: ' + escapeHTML(ex.comment) + '</div>'
+                : '') +
+              '<div class="sets-row">' + circlesHTML + '</div>' +
+            '</article>';
+        });
+
+        html +=
+          '<section class="card">' +
+            '<div class="field" style="margin-bottom:0;">' +
+              '<label for="wo-session-note">Allgemeine Trainingsnotiz</label>' +
+              '<textarea id="wo-session-note" class="textarea" style="min-height:64px;" placeholder="z. B. wenig Schlaf, gutes Energielevel…">' + escapeHTML(wo.sessionNote || '') + '</textarea>' +
+            '</div>' +
+          '</section>' +
+          '<button type="button" id="add-adhoc-ex-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-4);">Spontane Übung hinzufügen</button>' +
+          '<button type="button" id="finish-workout-btn" class="btn btn-primary btn-block btn-lg">Workout beenden & speichern</button>';
+
+        main.innerHTML = html;
+
+        const sessionNoteEl = document.getElementById('wo-session-note');
+        if (sessionNoteEl) {
+          sessionNoteEl.addEventListener('input', function () {
+            state.activeWorkout.sessionNote = sessionNoteEl.value;
+            saveState();
+          });
+        }
+
+        // Bind exercise header clicks (comment + spontaneous weight change)
+        main.querySelectorAll('[data-edit-ex]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            openExerciseDetailModal(Number(el.getAttribute('data-edit-ex')));
+          });
+        });
+
+        // Bind add-set buttons
+        main.querySelectorAll('[data-add-set]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-add-set'));
+            const ex = state.activeWorkout.exercises[idx];
+            if (!ex) return;
+            ex.sets.push({ done: false, reps: ex.targetReps, weight: null });
+            saveState();
+            renderActiveWorkout();
+          });
+        });
+
+        // Bind set circles (short tap + long press)
+        main.querySelectorAll('.set-circle[data-ex]').forEach(function (btn) {
+          const exIdx = Number(btn.getAttribute('data-ex'));
+          const setIdx = Number(btn.getAttribute('data-set'));
+          let pressTimer = null;
+          let longPressTriggered = false;
+          let pointerMoved = false;
+          let startX = 0;
+          let startY = 0;
+
+          btn.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+          });
+
+          btn.addEventListener('pointerdown', function (e) {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            longPressTriggered = false;
+            pointerMoved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            pressTimer = setTimeout(function () {
+              longPressTriggered = true;
+              openSetLongPressModal(exIdx, setIdx);
+            }, 450);
+          });
+
+          btn.addEventListener('pointermove', function (e) {
+            if (pressTimer && (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10)) {
+              pointerMoved = true;
+              clearTimeout(pressTimer);
+              pressTimer = null;
+            }
+          });
+
+          function clearPress() {
+            if (pressTimer) {
+              clearTimeout(pressTimer);
+              pressTimer = null;
+            }
+          }
+
+          btn.addEventListener('pointerup', function (e) {
+            clearPress();
+            if (longPressTriggered || pointerMoved) return;
+            handleSetShortTap(exIdx, setIdx);
+          });
+
+          btn.addEventListener('pointercancel', clearPress);
+          btn.addEventListener('pointerleave', clearPress);
+        });
+
+        document.getElementById('add-adhoc-ex-btn').addEventListener('click', openAddAdHocExerciseModal);
+        document.getElementById('finish-workout-btn').addEventListener('click', confirmFinishWorkout);
+      }
+
+      function handleSetShortTap(exIdx, setIdx) {
+        const ex = state.activeWorkout.exercises[exIdx];
+        if (!ex || !ex.sets[setIdx]) return;
+        const setObj = ex.sets[setIdx];
+
+        if (!setObj.done) {
+          // 1st tap: mark done with target reps & start count-up rest timer
+          setObj.done = true;
+          setObj.reps = ex.targetReps;
+          startRestTimer(ex.restSec);
+        } else {
+          // Subsequent taps: decrement by 1 down to 0, then cycle back to targetReps
+          if (setObj.reps > 0) {
+            setObj.reps = setObj.reps - 1;
+          } else {
+            setObj.reps = ex.targetReps;
+          }
+        }
+        saveState();
+        renderActiveWorkout();
+      }
+
+      function openSetLongPressModal(exIdx, setIdx) {
+        const ex = state.activeWorkout.exercises[exIdx];
+        if (!ex || !ex.sets[setIdx]) return;
+        const setObj = ex.sets[setIdx];
+        const currentReps = setObj.done ? setObj.reps : ex.targetReps;
+        const effectiveWeight = setObj.weight != null ? setObj.weight : ex.weight;
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">' + escapeHTML(ex.name) + ' – Satz ' + (setIdx + 1) + '</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-set-form">' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="m-set-reps">Wiederholungen</label>' +
+                '<input id="m-set-reps" class="input" type="number" min="0" step="1" value="' + escapeHTML(currentReps) + '" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="m-set-weight">Gewicht nur für diesen Satz (kg)</label>' +
+                '<input id="m-set-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(effectiveWeight) + '" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="quick-step-row" style="margin-bottom: var(--space-3);">' +
+              '<button type="button" class="quick-step-btn" data-w-delta="-2.5">−2,5</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="-1.25">−1,25</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="1.25">+1,25</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="2.5">+2,5</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="5">+5 kg</button>' +
+            '</div>' +
+            '<p class="muted-text" style="margin-top:0;">Übungs-Standard heute: ' + escapeHTML(formatWeight(ex.weight)) + '. Weicht das Gewicht ab, erscheint es klein unter dem Satz-Kreis.</p>' +
+            '<div class="modal-actions" style="justify-content: space-between;">' +
+              '<button type="button" class="btn btn-danger btn-sm" id="m-set-reset">Satz zurücksetzen</button>' +
+              '<div style="display:flex; gap:8px;">' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+                '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '</div>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            const setWInput = sheet.querySelector('#m-set-weight');
+            sheet.querySelectorAll('[data-w-delta]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const delta = parseFloat(btn.getAttribute('data-w-delta')) || 0;
+                const cur = parseFloat(setWInput.value) || 0;
+                setWInput.value = String(Math.max(0, Math.round((cur + delta) * 100) / 100));
+              });
+            });
+            sheet.querySelector('#m-set-reset').addEventListener('click', function () {
+              setObj.done = false;
+              setObj.reps = ex.targetReps;
+              setObj.weight = null;
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+            sheet.querySelector('#m-set-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const repsVal = Math.max(0, parseInt(sheet.querySelector('#m-set-reps').value, 10) || 0);
+              const weightVal = Math.max(0, parseFloat(sheet.querySelector('#m-set-weight').value) || 0);
+              const wasDone = setObj.done;
+              setObj.done = true;
+              setObj.reps = repsVal;
+              setObj.weight = (weightVal === Number(ex.weight)) ? null : weightVal;
+              if (!wasDone) startRestTimer(ex.restSec);
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+          }
+        );
+      }
+
+      function openExerciseDetailModal(exIdx) {
+        const wo = state.activeWorkout;
+        const ex = wo.exercises[exIdx];
+        if (!ex) return;
+
+        const histList = getExerciseHistoryList(ex.name, 5);
+        let historyHTML = '';
+        if (histList.length > 0) {
+          historyHTML =
+            '<div class="divider"></div>' +
+            '<div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Verlauf (letzte ' + histList.length + ' Einheiten)</div>' +
+            '<div class="ex-history-list">' +
+              histList.map(function (h) {
+                return '<div class="ex-history-row">' +
+                  '<div class="ex-history-top">' +
+                    '<span>' + escapeHTML(formatDateDE(h.dateISO)) + (h.gymName ? ' · ' + escapeHTML(h.gymName) : '') + '</span>' +
+                    '<span>' + escapeHTML(formatWeight(h.weight)) + '</span>' +
+                  '</div>' +
+                  '<div class="ex-history-reps">Wdh.: ' + escapeHTML(h.repsList.join(' / ')) + '</div>' +
+                  (h.comment ? '<div class="ex-history-note">„' + escapeHTML(h.comment) + '“</div>' : '') +
+                '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">' + escapeHTML(ex.name) + '</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-ex-form">' +
+            '<div class="field">' +
+              '<label for="m-ex-weight">Gewicht heute (kg)</label>' +
+              '<input id="m-ex-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(ex.weight) + '" required>' +
+              '<div class="quick-step-row">' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="-2.5">−2,5</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="-1.25">−1,25</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="1.25">+1,25</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="2.5">+2,5</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="5">+5 kg</button>' +
+              '</div>' +
+            '</div>' +
+            (!ex.adHoc && !ex.swapped
+              ? '<label class="checkbox-row">' +
+                  '<input type="checkbox" id="m-sync-plan">' +
+                  '<span>Neues Gewicht auch im Trainingsplan (' + escapeHTML(wo.gymName) + ') übernehmen</span>' +
+                '</label>'
+              : '') +
+            '<div class="field">' +
+              '<label for="m-ex-comment">Kommentar / Notiz für heute</label>' +
+              '<textarea id="m-ex-comment" class="textarea" placeholder="z. B. Bank war besetzt, letzter Satz schwer…">' + escapeHTML(ex.comment || '') + '</textarea>' +
+            '</div>' +
+            '<div style="margin-bottom: var(--space-2);">' +
+              '<button type="button" class="btn btn-secondary btn-sm btn-block" id="m-swap-ex-btn">Übung spontan tauschen (nur heute)</button>' +
+            '</div>' +
+            historyHTML +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+
+            const exWInput = sheet.querySelector('#m-ex-weight');
+            sheet.querySelectorAll('[data-ex-delta]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const delta = parseFloat(btn.getAttribute('data-ex-delta')) || 0;
+                const cur = parseFloat(exWInput.value) || 0;
+                exWInput.value = String(Math.max(0, Math.round((cur + delta) * 100) / 100));
+              });
+            });
+
+            sheet.querySelector('#m-swap-ex-btn').addEventListener('click', function () {
+              openSwapExerciseModal(exIdx);
+            });
+
+            sheet.querySelector('#m-ex-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const newWeight = Math.max(0, parseFloat(sheet.querySelector('#m-ex-weight').value) || 0);
+              const newComment = sheet.querySelector('#m-ex-comment').value.trim();
+              const syncCheckbox = sheet.querySelector('#m-sync-plan');
+
+              ex.weight = newWeight;
+              ex.comment = newComment;
+
+              if (syncCheckbox && syncCheckbox.checked && ex.templateExId) {
+                const planList = state.plans[wo.gymId] && state.plans[wo.gymId][wo.dayId];
+                if (planList) {
+                  const tpl = planList.find(function (t) { return t.id === ex.templateExId; });
+                  if (tpl) tpl.weight = newWeight;
+                }
+              }
+
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+          }
+        );
+      }
+
+      function openSwapExerciseModal(exIdx) {
+        const wo = state.activeWorkout;
+        const ex = wo && wo.exercises[exIdx];
+        if (!ex) return;
+
+        const knownNames = getAllKnownExerciseNames().filter(function (n) {
+          return n.toLowerCase() !== (ex.name || '').trim().toLowerCase();
+        });
+
+        const datalistHTML = knownNames.length > 0
+          ? '<datalist id="swap-ex-suggestions">' + knownNames.map(function (n) {
+              return '<option value="' + escapeHTML(n) + '">';
+            }).join('') + '</datalist>'
+          : '';
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Übung tauschen (nur heute)</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Ersetzt <strong>' + escapeHTML(ex.name) + '</strong> nur für das heutige Training. Dein Trainingsplan bleibt unverändert.</p>' +
+          '<form id="m-swap-form">' +
+            '<div class="field">' +
+              '<label for="sw-name">Ersatz-Übung</label>' +
+              '<input id="sw-name" class="input" type="text" list="swap-ex-suggestions" placeholder="z. B. Kurzhantel-Bankdrücken" required>' +
+              datalistHTML +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="sw-weight">Gewicht (kg)</label>' +
+                '<input id="sw-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(ex.weight) + '" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="sw-reps">Ziel-Wdh.</label>' +
+                '<input id="sw-reps" class="input" type="number" min="1" max="100" value="' + escapeHTML(ex.targetReps) + '" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-back">Zurück</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Tauschen</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-back').addEventListener('click', function () {
+              openExerciseDetailModal(exIdx);
+            });
+            sheet.querySelector('#m-swap-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const newName = sheet.querySelector('#sw-name').value.trim();
+              if (!newName) return;
+              const newW = Math.max(0, parseFloat(sheet.querySelector('#sw-weight').value) || 0);
+              const newR = Math.max(1, parseInt(sheet.querySelector('#sw-reps').value, 10) || ex.targetReps);
+
+              ex.name = newName;
+              ex.weight = newW;
+              ex.targetReps = newR;
+              ex.swapped = true;
+              ex.templateExId = null;
+              ex.sets = ex.sets.map(function (s) {
+                return s.done ? s : { done: false, reps: newR, weight: null };
+              });
+
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+          }
+        );
+      }
+
+      function openAddAdHocExerciseModal() {
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Spontane Übung (nur heute)</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-adhoc-form">' +
+            '<div class="field">' +
+              '<label for="ah-name">Übungsname</label>' +
+              '<input id="ah-name" class="input" type="text" placeholder="z. B. Facepulls" required>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="ah-sets">Sätze</label>' +
+                '<input id="ah-sets" class="input" type="number" min="1" max="15" value="3" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="ah-reps">Ziel-Wdh.</label>' +
+                '<input id="ah-reps" class="input" type="number" min="1" max="100" value="12" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="ah-weight">Gewicht (kg)</label>' +
+                '<input id="ah-weight" class="input" type="number" min="0" step="0.5" value="0" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="ah-rest">Pause (Sek.)</label>' +
+                '<input id="ah-rest" class="input" type="number" min="15" step="15" value="' + escapeHTML(getDefaultRestSec()) + '" required>' +
+              '</div>' +
+            '</div>' +
+            '<p class="muted-text" style="margin-top:0;">Wird nur im heutigen Training geloggt und nicht dauerhaft im Trainingsplan gespeichert.</p>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Hinzufügen</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-adhoc-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const name = sheet.querySelector('#ah-name').value.trim();
+              if (!name) return;
+              const setsCount = Math.max(1, parseInt(sheet.querySelector('#ah-sets').value, 10) || 3);
+              const repsCount = Math.max(1, parseInt(sheet.querySelector('#ah-reps').value, 10) || 10);
+              const weightVal = Math.max(0, parseFloat(sheet.querySelector('#ah-weight').value) || 0);
+              const restVal = Math.max(15, parseInt(sheet.querySelector('#ah-rest').value, 10) || 90);
+
+              const setsArr = [];
+              for (let i = 0; i < setsCount; i++) {
+                setsArr.push({ done: false, reps: repsCount, weight: null });
+              }
+
+              state.activeWorkout.exercises.push({
+                id: uid('wex'),
+                templateExId: null,
+                name: name,
+                targetReps: repsCount,
+                weight: weightVal,
+                restSec: restVal,
+                comment: '',
+                adHoc: true,
+                sets: setsArr
+              });
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+          }
+        );
+      }
+
+      function confirmCancelWorkout() {
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Training abbrechen?</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Das laufende Training wird verworfen und nicht im Trainingstagebuch gespeichert.</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-stay">Weiter trainieren</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-discard">Ja, abbrechen</button>' +
+          '</div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-stay').addEventListener('click', closeModal);
+            sheet.querySelector('#m-discard').addEventListener('click', function () {
+              state.activeWorkout = null;
+              state.restTimer = null;
+              saveState();
+              closeModal();
+              render();
+            });
+          }
+        );
+      }
+
+      function confirmFinishWorkout() {
+        const wo = state.activeWorkout;
+        let doneSets = 0;
+        let totalSets = 0;
+        wo.exercises.forEach(function (ex) {
+          ex.sets.forEach(function (s) {
+            totalSets++;
+            if (s.done) doneSets++;
+          });
+        });
+
+        if (doneSets === 0) {
+          confirmCancelWorkout();
+          return;
+        }
+
+        const planList = (state.plans[wo.gymId] && state.plans[wo.gymId][wo.dayId]) || [];
+        const progItems = [];
+
+        wo.exercises.forEach(function (ex) {
+          if (ex.adHoc || ex.swapped) return;
+          const tpl = planList.find(function (t) { return t.id === ex.templateExId; }) ||
+                      planList.find(function (t) { return t.name.trim().toLowerCase() === ex.name.trim().toLowerCase(); });
+          if (!tpl) return;
+
+          const doneList = ex.sets.filter(function (s) { return s.done; });
+          if (doneList.length === 0) return;
+
+          const allTargetHit = ex.sets.length > 0 && ex.sets.every(function (s) {
+            return s.done && Number(s.reps) >= Number(ex.targetReps);
+          });
+
+          const defaultMode = (allTargetHit && (tpl.progMode === 'weight' || tpl.progMode === 'reps'))
+            ? tpl.progMode
+            : 'same';
+          const weightStep = (tpl.progMode === 'weight' && Number(tpl.progStep) > 0) ? Number(tpl.progStep) : 2.5;
+          const repsStep = (tpl.progMode === 'reps' && Number(tpl.progStep) > 0) ? Math.round(Number(tpl.progStep)) : 1;
+
+          progItems.push({
+            tpl: tpl,
+            ex: ex,
+            allTargetHit: allTargetHit,
+            baseWeight: Number(ex.weight) || Number(tpl.weight) || 0,
+            baseReps: Number(tpl.reps) || Number(ex.targetReps) || 1,
+            baseSets: Number(tpl.sets) || ex.sets.length || 1,
+            mode: defaultMode,
+            weightStep: weightStep,
+            repsStep: repsStep,
+            repsSummary: doneList.map(function (s) { return s.reps; }).join(' / ')
+          });
+        });
+
+        function renderProgSectionHTML() {
+          if (progItems.length === 0) return '';
+          return '<div class="divider"></div>' +
+            '<div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Progression für nächstes Mal (' + escapeHTML(wo.gymName) + ')</div>' +
+            '<div class="prog-list" id="prog-list-container">' +
+              progItems.map(function (item, idx) {
+                return '<div class="prog-item" data-prog-idx="' + idx + '">' +
+                  '<div class="prog-head">' +
+                    '<span class="prog-ex-name">' + escapeHTML(item.ex.name) + '</span>' +
+                    (item.allTargetHit ? '<span class="prog-badge-ok">Ziel erreicht</span>' : '') +
+                  '</div>' +
+                  '<div class="prog-meta">Heute: ' + escapeHTML(formatWeight(item.baseWeight)) + ' · ' + escapeHTML(item.repsSummary) + ' Wdh.</div>' +
+                  '<div class="prog-seg">' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'same' ? ' active' : '') + '" data-prog-mode="' + idx + ':same">Gleich</button>' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'weight' ? ' active' : '') + '" data-prog-mode="' + idx + ':weight">+ Gewicht</button>' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'reps' ? ' active' : '') + '" data-prog-mode="' + idx + ':reps">+ Wdh.</button>' +
+                  '</div>' +
+                  '<div class="prog-step-wrap" data-prog-step-wrap="' + idx + '"></div>' +
+                  '<div class="prog-preview" data-prog-preview="' + idx + '"></div>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Workout beenden?</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;"><strong>' + escapeHTML(wo.dayName) + ' (' + escapeHTML(wo.gymName) + ')</strong><br>' +
+          doneSets + ' von ' + totalSets + ' Sätzen abgehakt. Das Training wird im Tagebuch gespeichert.</p>' +
+          renderProgSectionHTML() +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Zurück</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="m-save">Speichern & Beenden</button>' +
+          '</div>',
+          function (sheet) {
+            function refreshProgItemUI(idx) {
+              const item = progItems[idx];
+              if (!item) return;
+              const itemEl = sheet.querySelector('[data-prog-idx="' + idx + '"]');
+              if (!itemEl) return;
+
+              itemEl.querySelectorAll('[data-prog-mode]').forEach(function (btn) {
+                const m = btn.getAttribute('data-prog-mode').split(':')[1];
+                btn.classList.toggle('active', m === item.mode);
+              });
+
+              const stepWrap = itemEl.querySelector('[data-prog-step-wrap="' + idx + '"]');
+              const previewEl = itemEl.querySelector('[data-prog-preview="' + idx + '"]');
+
+              if (item.mode === 'weight') {
+                const nextW = Math.round((item.baseWeight + item.weightStep) * 100) / 100;
+                stepWrap.innerHTML =
+                  '<div class="prog-step-row">' +
+                    '<span class="muted-text">Erhöhung (kg)</span>' +
+                    '<input type="number" class="input" step="0.25" min="0.25" value="' + escapeHTML(item.weightStep) + '" data-prog-input="' + idx + '">' +
+                  '</div>' +
+                  '<div class="quick-step-row">' +
+                    '<button type="button" class="quick-step-btn' + (item.weightStep === 1.25 ? ' active' : '') + '" data-prog-quick="' + idx + ':1.25">+1,25 kg</button>' +
+                    '<button type="button" class="quick-step-btn' + (item.weightStep === 2.5 ? ' active' : '') + '" data-prog-quick="' + idx + ':2.5">+2,5 kg</button>' +
+                    '<button type="button" class="quick-step-btn' + (item.weightStep === 5 ? ' active' : '') + '" data-prog-quick="' + idx + ':5">+5 kg</button>' +
+                  '</div>';
+                previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
+              } else if (item.mode === 'reps') {
+                const nextR = item.baseReps + item.repsStep;
+                stepWrap.innerHTML =
+                  '<div class="prog-step-row">' +
+                    '<span class="muted-text">Erhöhung (Wdh.)</span>' +
+                    '<input type="number" class="input" step="1" min="1" value="' + escapeHTML(item.repsStep) + '" data-prog-input="' + idx + '">' +
+                  '</div>';
+                previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
+              } else {
+                stepWrap.innerHTML = '';
+                previewEl.textContent = 'Bleibt in ' + wo.gymName + ': ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + item.baseReps;
+              }
+
+              const stepInput = stepWrap.querySelector('[data-prog-input="' + idx + '"]');
+              if (stepInput) {
+                stepInput.addEventListener('input', function () {
+                  const val = parseFloat(stepInput.value);
+                  if (!Number.isNaN(val) && val > 0) {
+                    if (item.mode === 'weight') {
+                      item.weightStep = val;
+                      const nextW = Math.round((item.baseWeight + item.weightStep) * 100) / 100;
+                      previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
+                      stepWrap.querySelectorAll('[data-prog-quick]').forEach(function (qb) {
+                        const qv = parseFloat(qb.getAttribute('data-prog-quick').split(':')[1]);
+                        qb.classList.toggle('active', qv === item.weightStep);
+                      });
+                    } else if (item.mode === 'reps') {
+                      item.repsStep = Math.max(1, Math.round(val));
+                      const nextR = item.baseReps + item.repsStep;
+                      previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
+                    }
+                  }
+                });
+              }
+
+              stepWrap.querySelectorAll('[data-prog-quick]').forEach(function (qb) {
+                qb.addEventListener('click', function () {
+                  const qv = parseFloat(qb.getAttribute('data-prog-quick').split(':')[1]);
+                  if (!Number.isNaN(qv) && qv > 0) {
+                    item.weightStep = qv;
+                    refreshProgItemUI(idx);
+                  }
+                });
+              });
+            }
+
+            progItems.forEach(function (_, idx) {
+              refreshProgItemUI(idx);
+            });
+
+            sheet.querySelectorAll('[data-prog-mode]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const parts = btn.getAttribute('data-prog-mode').split(':');
+                const idx = Number(parts[0]);
+                const mode = parts[1];
+                if (progItems[idx]) {
+                  progItems[idx].mode = mode;
+                  refreshProgItemUI(idx);
+                }
+              });
+            });
+
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-save').addEventListener('click', function () {
+              // Apply gym-specific progressions to the current gym's plan only
+              progItems.forEach(function (item) {
+                if (item.mode === 'weight') {
+                  item.tpl.weight = Math.round((item.baseWeight + item.weightStep) * 100) / 100;
+                  item.tpl.progMode = 'weight';
+                  item.tpl.progStep = item.weightStep;
+                } else if (item.mode === 'reps') {
+                  item.tpl.reps = item.baseReps + item.repsStep;
+                  item.tpl.progMode = 'reps';
+                  item.tpl.progStep = item.repsStep;
+                  if (item.tpl.noteHint) delete item.tpl.noteHint;
+                }
+              });
+
+              const finishedEntry = Object.assign({}, wo, {
+                finishedAt: Date.now()
+              });
+              state.history.push(finishedEntry);
+              state.activeWorkout = null;
+              state.restTimer = null;
+              selectedStartDayId = getSuggestedDayId();
+              selectedDiaryDateISO = finishedEntry.dateISO;
+              diaryMonthDate = new Date(finishedEntry.dateISO + 'T12:00:00');
+              diaryMonthDate.setDate(1);
+              saveState();
+              closeModal();
+              currentTab = 'diary';
+              render();
+            });
+          }
+        );
+      }
+
+      // =========================================================
+      // TAB 2: TRAININGSPLAN (GYMS, DAYS, EXERCISES, BACKUP)
+      // =========================================================
+      function renderPlanView() {
+        const topBar = document.getElementById('top-bar-content');
+        const main = document.getElementById('app-main');
+
+        topBar.innerHTML =
+          '<h1 class="page-title">Trainingsplan</h1>' +
+          '<button type="button" id="add-day-top-btn" class="btn btn-secondary btn-sm">+ Trainingstag</button>';
+
+        document.getElementById('add-day-top-btn').addEventListener('click', openAddDayModal);
+
+        const gymPills = state.gyms.map(function (g) {
+          const isActive = g.id === selectedPlanGymId;
+          return '<button type="button" class="pill' + (isActive ? ' active' : '') + '" data-plan-gym="' + escapeHTML(g.id) + '">' + escapeHTML(g.name) + '</button>';
+        }).join('') +
+          '<button type="button" class="pill" id="add-gym-btn">+ Gym</button>';
+
+        const currentGym = state.gyms.find(function (g) { return g.id === selectedPlanGymId; });
+
+        let daysHTML = '';
+        if (state.days.length === 0) {
+          daysHTML = '<div class="card"><div class="empty-box">Noch keine Trainingstage angelegt.</div></div>';
+        } else if (currentGym) {
+          daysHTML = state.days.map(function (day) {
+            const list = (state.plans[currentGym.id] && state.plans[currentGym.id][day.id]) || [];
+            let exItemsHTML = '';
+            if (list.length === 0) {
+              exItemsHTML = '<div class="empty-box" style="padding:14px;">Keine Übungen in diesem Gym für „' + escapeHTML(day.name) + '“.</div>';
+            } else {
+              exItemsHTML = '<div class="plan-ex-list" data-day-list="' + escapeHTML(day.id) + '">' + list.map(function (ex, idx) {
+                const setsStr = ex.noteHint ? ex.noteHint : (ex.sets + '×' + ex.reps);
+                let progHint = '';
+                if (ex.progMode === 'weight') {
+                  progHint = ' · +' + (Number(ex.progStep) || 2.5).toLocaleString('de-DE') + ' kg';
+                } else if (ex.progMode === 'reps') {
+                  progHint = ' · +' + (Math.round(Number(ex.progStep)) || 1) + ' Wdh.';
+                }
+                return '<div class="plan-ex-item" data-ex-id="' + escapeHTML(ex.id) + '" data-day-id="' + escapeHTML(day.id) + '">' +
+                  '<div class="plan-ex-left">' +
+                    '<div class="drag-handle" aria-label="Reihenfolge verschieben" title="Ziehen zum Sortieren">' +
+                      '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>' +
+                    '</div>' +
+                    '<div class="plan-ex-info">' +
+                      '<div class="plan-ex-name">' + escapeHTML(ex.name) + '</div>' +
+                      '<div class="plan-ex-sub">' + escapeHTML(setsStr) + ' · ' + escapeHTML(formatWeight(ex.weight)) + ' · Pause ' + escapeHTML(formatRest(ex.restSec)) + escapeHTML(progHint) + '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="icon-actions">' +
+                    '<button type="button" class="icon-btn" title="Bearbeiten" data-edit-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&#9998;</button>' +
+                    '<button type="button" class="icon-btn danger" title="Löschen" data-del-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&times;</button>' +
+                  '</div>' +
+                '</div>';
+              }).join('') + '</div>';
+            }
+
+            return '<section class="card">' +
+              '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom: var(--space-3);">' +
+                '<h3 class="card-title">' + escapeHTML(day.name) + '</h3>' +
+                '<div style="display:flex; gap:6px;">' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-rename-day="' + escapeHTML(day.id) + '">Umbenennen</button>' +
+                  (state.days.length > 1 ? '<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger-ink);" data-del-day="' + escapeHTML(day.id) + '">Löschen</button>' : '') +
+                '</div>' +
+              '</div>' +
+              exItemsHTML +
+              '<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top: var(--space-3);" data-add-plan-ex="' + escapeHTML(day.id) + '">+ Übung hinzufügen</button>' +
+            '</section>';
+          }).join('');
+        }
+
+        main.innerHTML =
+          '<section class="card">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-3);">' +
+              '<h2 class="section-heading" style="margin:0;">Gym-Version</h2>' +
+              (currentGym && state.gyms.length > 1
+                ? '<button type="button" id="del-gym-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); padding:4px 8px;">Gym löschen</button>'
+                : '') +
+            '</div>' +
+            '<div class="pill-group">' + gymPills + '</div>' +
+          '</section>' +
+          daysHTML;
+
+        // Bind events
+        main.querySelectorAll('[data-plan-gym]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedPlanGymId = btn.getAttribute('data-plan-gym');
+            renderPlanView();
+          });
+        });
+
+        document.getElementById('add-gym-btn').addEventListener('click', openAddGymModal);
+
+        const delGymBtn = document.getElementById('del-gym-btn');
+        if (delGymBtn) {
+          delGymBtn.addEventListener('click', function () {
+            confirmDeleteGym(selectedPlanGymId);
+          });
+        }
+
+        main.querySelectorAll('[data-add-plan-ex]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openPlanExerciseModal(selectedPlanGymId, btn.getAttribute('data-add-plan-ex'), null);
+          });
+        });
+
+        main.querySelectorAll('[data-edit-plan-ex]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-edit-plan-ex').split(':');
+            openPlanExerciseModal(selectedPlanGymId, parts[0], Number(parts[1]));
+          });
+        });
+
+        main.querySelectorAll('[data-del-plan-ex]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const parts = btn.getAttribute('data-del-plan-ex').split(':');
+            const list = state.plans[selectedPlanGymId] && state.plans[selectedPlanGymId][parts[0]];
+            if (list) {
+              list.splice(Number(parts[1]), 1);
+              saveState();
+              renderPlanView();
+            }
+          });
+        });
+
+        // Pointer-based Drag-and-Drop reordering for touch & mouse
+        main.querySelectorAll('.plan-ex-list').forEach(function (listEl) {
+          const dayId = listEl.getAttribute('data-day-list');
+          listEl.querySelectorAll('.drag-handle').forEach(function (handle) {
+            handle.addEventListener('pointerdown', function (e) {
+              if (e.button !== 0 && e.pointerType === 'mouse') return;
+              e.preventDefault();
+              const itemEl = handle.closest('.plan-ex-item');
+              if (!itemEl) return;
+
+              itemEl.classList.add('is-dragging');
+              if (handle.setPointerCapture) {
+                try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+              }
+
+              function onMove(ev) {
+                ev.preventDefault();
+                const siblings = Array.from(listEl.querySelectorAll('.plan-ex-item:not(.is-dragging)'));
+                let inserted = false;
+                for (let i = 0; i < siblings.length; i++) {
+                  const box = siblings[i].getBoundingClientRect();
+                  const midY = box.top + box.height / 2;
+                  if (ev.clientY < midY) {
+                    listEl.insertBefore(itemEl, siblings[i]);
+                    inserted = true;
+                    break;
+                  }
+                }
+                if (!inserted) {
+                  listEl.appendChild(itemEl);
+                }
+              }
+
+              function onEnd() {
+                itemEl.classList.remove('is-dragging');
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onEnd);
+                window.removeEventListener('pointercancel', onEnd);
+
+                // Sync new DOM order back to state
+                const currentList = state.plans[selectedPlanGymId] && state.plans[selectedPlanGymId][dayId];
+                if (currentList) {
+                  const orderedIds = Array.from(listEl.querySelectorAll('.plan-ex-item')).map(function (el) {
+                    return el.getAttribute('data-ex-id');
+                  });
+                  const mapById = {};
+                  currentList.forEach(function (ex) { mapById[ex.id] = ex; });
+                  state.plans[selectedPlanGymId][dayId] = orderedIds
+                    .map(function (id) { return mapById[id]; })
+                    .filter(Boolean);
+                  saveState();
+                  renderPlanView();
+                }
+              }
+
+              window.addEventListener('pointermove', onMove, { passive: false });
+              window.addEventListener('pointerup', onEnd);
+              window.addEventListener('pointercancel', onEnd);
+            });
+          });
+        });
+
+        main.querySelectorAll('[data-rename-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openRenameDayModal(btn.getAttribute('data-rename-day'));
+          });
+        });
+
+        main.querySelectorAll('[data-del-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            confirmDeleteDay(btn.getAttribute('data-del-day'));
+          });
+        });
+      }
+
+      function openAddGymModal() {
+        const gymOptions = '<option value="">Leer starten</option>' +
+          state.gyms.map(function (g) {
+            return '<option value="' + escapeHTML(g.id) + '" selected>Plan kopieren von „' + escapeHTML(g.name) + '“</option>';
+          }).join('');
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Neues Gym anlegen</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-gym-form">' +
+            '<div class="field">' +
+              '<label for="g-name">Name des Gyms</label>' +
+              '<input id="g-name" class="input" type="text" placeholder="z. B. McFit, Homegym" required>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="g-copy">Vorlage übernehmen</label>' +
+              '<select id="g-copy" class="select">' + gymOptions + '</select>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Anlegen</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-gym-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const name = sheet.querySelector('#g-name').value.trim();
+              if (!name) return;
+              const copyFromId = sheet.querySelector('#g-copy').value;
+              const newGymId = uid('gym');
+              state.gyms.push({ id: newGymId, name: name });
+              state.plans[newGymId] = {};
+
+              state.days.forEach(function (d) {
+                if (copyFromId && state.plans[copyFromId] && state.plans[copyFromId][d.id]) {
+                  state.plans[newGymId][d.id] = state.plans[copyFromId][d.id].map(function (ex) {
+                    return Object.assign({}, ex, { id: uid('ex') });
+                  });
+                } else {
+                  state.plans[newGymId][d.id] = [];
+                }
+              });
+
+              selectedPlanGymId = newGymId;
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      function confirmDeleteGym(gymId) {
+        const gym = state.gyms.find(function (g) { return g.id === gymId; });
+        if (!gym || state.gyms.length <= 1) return;
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Gym „' + escapeHTML(gym.name) + '“ löschen?</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Alle Übungsversionen für dieses Gym werden aus dem Trainingsplan entfernt. Vergangene Einträge im Tagebuch bleiben erhalten.</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+          '</div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-del').addEventListener('click', function () {
+              state.gyms = state.gyms.filter(function (g) { return g.id !== gymId; });
+              delete state.plans[gymId];
+              selectedPlanGymId = state.gyms[0].id;
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      function openAddDayModal() {
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Neuer Trainingstag</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-day-form">' +
+            '<div class="field">' +
+              '<label for="d-name">Name des Trainingstags</label>' +
+              '<input id="d-name" class="input" type="text" placeholder="z. B. Oberkörper, Ganzkörper" required>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Hinzufügen</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-day-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const name = sheet.querySelector('#d-name').value.trim();
+              if (!name) return;
+              const newDayId = uid('day');
+              state.days.push({ id: newDayId, name: name });
+              state.gyms.forEach(function (g) {
+                if (!state.plans[g.id]) state.plans[g.id] = {};
+                state.plans[g.id][newDayId] = [];
+              });
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      function openRenameDayModal(dayId) {
+        const day = state.days.find(function (d) { return d.id === dayId; });
+        if (!day) return;
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Trainingstag umbenennen</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-rday-form">' +
+            '<div class="field">' +
+              '<label for="rd-name">Neuer Name</label>' +
+              '<input id="rd-name" class="input" type="text" value="' + escapeHTML(day.name) + '" required>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-rday-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const name = sheet.querySelector('#rd-name').value.trim();
+              if (!name) return;
+              day.name = name;
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      function confirmDeleteDay(dayId) {
+        const day = state.days.find(function (d) { return d.id === dayId; });
+        if (!day || state.days.length <= 1) return;
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">„' + escapeHTML(day.name) + '“ löschen?</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Der Trainingstag wird aus allen Gym-Versionen entfernt. Einträge im Tagebuch bleiben erhalten.</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+          '</div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-del').addEventListener('click', function () {
+              state.days = state.days.filter(function (d) { return d.id !== dayId; });
+              state.gyms.forEach(function (g) {
+                if (state.plans[g.id]) delete state.plans[g.id][dayId];
+              });
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      function openPlanExerciseModal(gymId, dayId, exIndex) {
+        if (!state.plans[gymId]) state.plans[gymId] = {};
+        if (!state.plans[gymId][dayId]) state.plans[gymId][dayId] = [];
+        const list = state.plans[gymId][dayId];
+        const isEdit = exIndex !== null && list[exIndex];
+        const ex = isEdit ? list[exIndex] : { name: '', sets: 3, reps: 10, weight: 0, restSec: getDefaultRestSec(), progMode: 'same', progStep: 2.5 };
+        const gymObj = state.gyms.find(function (g) { return g.id === gymId; });
+        const gymLabel = gymObj ? gymObj.name : 'dieses Gym';
+        const curProgMode = (ex.progMode === 'weight' || ex.progMode === 'reps') ? ex.progMode : 'same';
+        const curProgStep = Number(ex.progStep) > 0 ? Number(ex.progStep) : (curProgMode === 'reps' ? 1 : 2.5);
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">' + (isEdit ? 'Übung bearbeiten' : 'Übung hinzufügen') + '</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-pex-form">' +
+            '<div class="field">' +
+              '<label for="pex-name">Übungsname</label>' +
+              '<input id="pex-name" class="input" type="text" value="' + escapeHTML(ex.name) + '" placeholder="z. B. Bankdrücken" required>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="pex-sets">Sätze</label>' +
+                '<input id="pex-sets" class="input" type="number" min="1" max="15" value="' + escapeHTML(ex.sets) + '" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="pex-reps">Wiederholungen</label>' +
+                '<input id="pex-reps" class="input" type="number" min="1" max="100" value="' + escapeHTML(ex.reps) + '" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="pex-weight">Gewicht (kg)</label>' +
+                '<input id="pex-weight" class="input" type="number" min="0" step="0.5" value="' + escapeHTML(ex.weight) + '" required>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="pex-rest">Pausenzeit (Sek.)</label>' +
+                '<input id="pex-rest" class="input" type="number" min="15" step="15" value="' + escapeHTML(ex.restSec) + '" required>' +
+              '</div>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="pex-prog-mode">Progression (' + escapeHTML(gymLabel) + ')</label>' +
+                '<select id="pex-prog-mode" class="select">' +
+                  '<option value="same"' + (curProgMode === 'same' ? ' selected' : '') + '>Gleich bleiben</option>' +
+                  '<option value="weight"' + (curProgMode === 'weight' ? ' selected' : '') + '>+ Gewicht</option>' +
+                  '<option value="reps"' + (curProgMode === 'reps' ? ' selected' : '') + '>+ Ziel-Wdh.</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="field" id="pex-prog-step-field" style="' + (curProgMode === 'same' ? 'display:none;' : '') + '">' +
+                '<label for="pex-prog-step" id="pex-prog-step-label">' + (curProgMode === 'reps' ? 'Schritt (Wdh.)' : 'Schritt (kg)') + '</label>' +
+                '<input id="pex-prog-step" class="input" type="number" min="' + (curProgMode === 'reps' ? '1' : '0.5') + '" step="' + (curProgMode === 'reps' ? '1' : '0.5') + '" value="' + escapeHTML(curProgStep) + '">' +
+              '</div>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+
+            const modeSel = sheet.querySelector('#pex-prog-mode');
+            const stepField = sheet.querySelector('#pex-prog-step-field');
+            const stepLabel = sheet.querySelector('#pex-prog-step-label');
+            const stepInput = sheet.querySelector('#pex-prog-step');
+
+            modeSel.addEventListener('change', function () {
+              const m = modeSel.value;
+              if (m === 'same') {
+                stepField.style.display = 'none';
+              } else if (m === 'weight') {
+                stepField.style.display = '';
+                stepLabel.textContent = 'Schritt (kg)';
+                stepInput.step = '0.5';
+                stepInput.min = '0.5';
+                if (!stepInput.value || Number(stepInput.value) <= 0) stepInput.value = '2.5';
+              } else {
+                stepField.style.display = '';
+                stepLabel.textContent = 'Schritt (Wdh.)';
+                stepInput.step = '1';
+                stepInput.min = '1';
+                stepInput.value = String(Math.max(1, Math.round(Number(stepInput.value) || 1)));
+              }
+            });
+
+            sheet.querySelector('#m-pex-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const name = sheet.querySelector('#pex-name').value.trim();
+              if (!name) return;
+              const pMode = modeSel.value;
+              let pStep = parseFloat(stepInput.value);
+              if (pMode === 'weight') {
+                pStep = (!Number.isNaN(pStep) && pStep > 0) ? pStep : 2.5;
+              } else if (pMode === 'reps') {
+                pStep = (!Number.isNaN(pStep) && pStep >= 1) ? Math.round(pStep) : 1;
+              } else {
+                pStep = 0;
+              }
+              const updated = {
+                id: isEdit ? ex.id : uid('ex'),
+                name: name,
+                sets: Math.max(1, parseInt(sheet.querySelector('#pex-sets').value, 10) || 3),
+                reps: Math.max(1, parseInt(sheet.querySelector('#pex-reps').value, 10) || 10),
+                weight: Math.max(0, parseFloat(sheet.querySelector('#pex-weight').value) || 0),
+                restSec: Math.max(15, parseInt(sheet.querySelector('#pex-rest').value, 10) || 120),
+                progMode: pMode,
+                progStep: pStep
+              };
+              if (isEdit) {
+                list[exIndex] = updated;
+              } else {
+                list.push(updated);
+              }
+              saveState();
+              closeModal();
+              renderPlanView();
+            });
+          }
+        );
+      }
+
+      // Backup Export & Import
+      function openExportBackupModal() {
+        const jsonStr = JSON.stringify(state, null, 2);
+        const fileName = 'trainingsplan-backup-' + toLocalDateISO(new Date()) + '.json';
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Backup exportieren</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Speichere deine Daten als JSON-Datei auf deinem iPhone (z. B. in iCloud Drive) oder kopiere den Text.</p>' +
+          '<div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">' +
+            '<button type="button" id="m-dl-json" class="btn btn-primary btn-sm">Als Datei herunterladen</button>' +
+            '<button type="button" id="m-copy-json" class="btn btn-secondary btn-sm">JSON kopieren</button>' +
+          '</div>' +
+          '<textarea id="m-export-text" class="textarea" readonly style="font-family:monospace; font-size:12px; min-height:140px;">' + escapeHTML(jsonStr) + '</textarea>' +
+          '<div id="m-export-msg" class="status-msg"></div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-dl-json').addEventListener('click', function () {
+              try {
+                const blob = new Blob([jsonStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                sheet.querySelector('#m-export-msg').textContent = 'Download gestartet (' + fileName + ').';
+              } catch (e) {
+                sheet.querySelector('#m-export-msg').textContent = 'Datei-Download ist in dieser Vorschau eingeschränkt – nutze „JSON kopieren“ oder öffne die App direkt auf dem iPhone.';
+              }
+            });
+            sheet.querySelector('#m-copy-json').addEventListener('click', function () {
+              const ta = sheet.querySelector('#m-export-text');
+              ta.select();
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(jsonStr).then(function () {
+                  sheet.querySelector('#m-export-msg').textContent = 'Backup in die Zwischenablage kopiert.';
+                }).catch(function () {
+                  sheet.querySelector('#m-export-msg').textContent = 'Text markiert – bitte manuell kopieren.';
+                });
+              } else {
+                sheet.querySelector('#m-export-msg').textContent = 'Text markiert – bitte manuell kopieren.';
+              }
+            });
+          }
+        );
+      }
+
+      function openImportBackupModal() {
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Backup importieren</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Wähle eine gespeicherte <code>.json</code>-Datei aus oder füge den JSON-Text direkt ein. Bestehende Daten werden dabei ersetzt.</p>' +
+          '<div class="field">' +
+            '<label for="m-import-file">JSON-Datei wählen</label>' +
+            '<input id="m-import-file" class="input" type="file" accept=".json,application/json">' +
+          '</div>' +
+          '<div class="field">' +
+            '<label for="m-import-text">Oder JSON-Text einfügen</label>' +
+            '<textarea id="m-import-text" class="textarea" placeholder="{ ... }" style="font-family:monospace; font-size:12px;"></textarea>' +
+          '</div>' +
+          '<div id="m-import-err" class="error-msg"></div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="m-do-import">Wiederherstellen</button>' +
+          '</div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+
+            sheet.querySelector('#m-import-file').addEventListener('change', function (e) {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = function () {
+                sheet.querySelector('#m-import-text').value = reader.result;
+              };
+              reader.readAsText(file);
+            });
+
+            sheet.querySelector('#m-do-import').addEventListener('click', function () {
+              const raw = sheet.querySelector('#m-import-text').value.trim();
+              const errEl = sheet.querySelector('#m-import-err');
+              if (!raw) {
+                errEl.textContent = 'Bitte wähle eine Datei aus oder füge JSON-Text ein.';
+                return;
+              }
+              try {
+                const parsed = JSON.parse(raw);
+                if (!parsed || !Array.isArray(parsed.gyms) || !Array.isArray(parsed.days) || !parsed.plans) {
+                  throw new Error('Ungültiges Format');
+                }
+                state = parsed;
+                if (!Array.isArray(state.history)) state.history = [];
+                ensureSettings();
+                saveState();
+                closeModal();
+                render();
+              } catch (err) {
+                errEl.textContent = 'Die Datei konnte nicht gelesen werden. Bitte prüfe, ob es ein gültiges Trainingsplan-Backup ist.';
+              }
+            });
+          }
+        );
+      }
+
+      // =========================================================
+      // TAB 3: TRAININGSTAGEBUCH (CALENDAR & LOGS)
+      // =========================================================
+      function renderDiaryView() {
+        const topBar = document.getElementById('top-bar-content');
+        const main = document.getElementById('app-main');
+
+        topBar.innerHTML =
+          '<h1 class="page-title">Trainingstagebuch</h1>' +
+          '<div style="display:flex; gap:6px; align-items:center;">' +
+            '<button type="button" id="cal-add-past-btn" class="btn btn-primary btn-sm">+ Nachtragen</button>' +
+            '<button type="button" id="cal-today-btn" class="btn btn-secondary btn-sm">Heute</button>' +
+          '</div>';
+
+        document.getElementById('cal-add-past-btn').addEventListener('click', function () {
+          openAddPastWorkoutModal(selectedDiaryDateISO);
+        });
+
+        document.getElementById('cal-today-btn').addEventListener('click', function () {
+          const now = new Date();
+          diaryMonthDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          selectedDiaryDateISO = toLocalDateISO(now);
+          renderDiaryView();
+        });
+
+        const year = diaryMonthDate.getFullYear();
+        const month = diaryMonthDate.getMonth();
+        const monthLabel = diaryMonthDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        const todayISO = toLocalDateISO(new Date());
+
+        // Map dates that have workouts
+        const workoutDates = {};
+        state.history.forEach(function (h) {
+          workoutDates[h.dateISO] = (workoutDates[h.dateISO] || 0) + 1;
+        });
+
+        // Build calendar grid (Monday = 0 .. Sunday = 6)
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+        let calCells = weekdays.map(function (w) {
+          return '<div class="cal-weekday">' + w + '</div>';
+        }).join('');
+
+        for (let i = 0; i < startOffset; i++) {
+          calCells += '<div class="cal-cell empty"></div>';
+        }
+
+        for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+          const iso = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0');
+          const hasWo = !!workoutDates[iso];
+          const isToday = iso === todayISO;
+          const isSelected = iso === selectedDiaryDateISO;
+          const cls = 'cal-cell' +
+            (hasWo ? ' has-workout' : '') +
+            (isToday ? ' today' : '') +
+            (isSelected ? ' selected' : '');
+          calCells += '<button type="button" class="' + cls + '" data-cal-date="' + iso + '">' +
+            '<span>' + dayNum + '</span>' +
+            (hasWo ? '<span class="cal-dot"></span>' : '') +
+          '</button>';
+        }
+
+        // Workouts for selected date
+        const dayEntries = state.history.filter(function (h) {
+          return h.dateISO === selectedDiaryDateISO;
+        });
+
+        let entriesHTML = '';
+        if (dayEntries.length === 0) {
+          entriesHTML = '<div class="card"><div class="empty-box">' +
+            'Am <strong>' + escapeHTML(formatDateDE(selectedDiaryDateISO)) + '</strong> wurde kein Training eingetragen.' +
+            '<div style="margin-top:12px;"><button type="button" id="empty-add-past-btn" class="btn btn-secondary btn-sm">+ Training für diesen Tag nachtragen</button></div>' +
+          '</div></div>';
+        } else {
+          entriesHTML = dayEntries.map(function (entry) {
+            const durMin = entry.startedAt && entry.finishedAt
+              ? Math.max(1, Math.round((entry.finishedAt - entry.startedAt) / 60000)) + ' Min.'
+              : '';
+
+            const exBlocks = (entry.exercises || []).map(function (ex) {
+              const chips = (ex.sets || []).map(function (s, idx) {
+                const w = s.weight != null ? s.weight : ex.weight;
+                const wPart = (s.weight != null && s.weight !== ex.weight) ? ' @ ' + formatWeight(w) : '';
+                if (s.done) {
+                  return '<span class="log-chip done">S' + (idx + 1) + ': ' + escapeHTML(s.reps) + ' Wdh.' + escapeHTML(wPart) + '</span>';
+                }
+                return '<span class="log-chip">S' + (idx + 1) + ': –</span>';
+              }).join('');
+
+              return '<div class="log-ex-block">' +
+                '<div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">' +
+                  '<strong>' + escapeHTML(ex.name) + '</strong>' +
+                  '<span class="muted-text" style="font-variant-numeric: tabular-nums;">' + escapeHTML(formatWeight(ex.weight)) + '</span>' +
+                '</div>' +
+                '<div class="log-sets-chips">' + chips + '</div>' +
+                (ex.comment ? '<div class="muted-text" style="margin-top:6px; color:var(--comment-ink);">Notiz: ' + escapeHTML(ex.comment) + '</div>' : '') +
+              '</div>';
+            }).join('');
+
+            return '<article class="card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom: var(--space-3);">' +
+                '<div>' +
+                  '<h3 class="card-title">' + escapeHTML(entry.dayName) + '</h3>' +
+                  '<div class="muted-text">' + escapeHTML(formatDateDE(entry.dateISO)) + ' · ' + escapeHTML(entry.gymName) + (durMin ? ' · ' + durMin : '') + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:6px;">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-edit-log="' + escapeHTML(entry.id) + '">Bearbeiten</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-del-log="' + escapeHTML(entry.id) + '">Löschen</button>' +
+                '</div>' +
+              '</div>' +
+              (entry.sessionNote && entry.sessionNote.trim()
+                ? '<div class="session-note-box"><strong>Trainingsnotiz:</strong> ' + escapeHTML(entry.sessionNote.trim()) + '</div>'
+                : '') +
+              exBlocks +
+            '</article>';
+          }).join('');
+        }
+
+        main.innerHTML =
+          '<section class="card">' +
+            '<div class="cal-header">' +
+              '<button type="button" id="cal-prev" class="btn btn-secondary btn-sm" aria-label="Vorheriger Monat">&lsaquo;</button>' +
+              '<div class="cal-month-title">' + escapeHTML(monthLabel) + '</div>' +
+              '<button type="button" id="cal-next" class="btn btn-secondary btn-sm" aria-label="Nächster Monat">&rsaquo;</button>' +
+            '</div>' +
+            '<div class="cal-grid">' + calCells + '</div>' +
+          '</section>' +
+          entriesHTML;
+
+        document.getElementById('cal-prev').addEventListener('click', function () {
+          diaryMonthDate = new Date(year, month - 1, 1);
+          renderDiaryView();
+        });
+
+        document.getElementById('cal-next').addEventListener('click', function () {
+          diaryMonthDate = new Date(year, month + 1, 1);
+          renderDiaryView();
+        });
+
+        main.querySelectorAll('[data-cal-date]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedDiaryDateISO = btn.getAttribute('data-cal-date');
+            renderDiaryView();
+          });
+        });
+
+        main.querySelectorAll('[data-del-log]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            confirmDeleteHistoryEntry(btn.getAttribute('data-del-log'));
+          });
+        });
+
+        main.querySelectorAll('[data-edit-log]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openEditHistoryModal(btn.getAttribute('data-edit-log'));
+          });
+        });
+
+        const emptyAddPastBtn = document.getElementById('empty-add-past-btn');
+        if (emptyAddPastBtn) {
+          emptyAddPastBtn.addEventListener('click', function () {
+            openAddPastWorkoutModal(selectedDiaryDateISO);
+          });
+        }
+      }
+
+      function openAddPastWorkoutModal(defaultDateISO) {
+        if (!state.gyms.length || !state.days.length) {
+          openModal(
+            '<div class="modal-header">' +
+              '<h3 class="modal-title">Training nachtragen</h3>' +
+              '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+            '</div>' +
+            '<p class="muted-text" style="margin-top:0;">Lege zuerst im Tab <strong>Plan</strong> mindestens ein Gym und einen Trainingstag an.</p>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="m-ok">OK</button>' +
+            '</div>',
+            function (sheet) {
+              sheet.querySelector('#m-close').addEventListener('click', closeModal);
+              sheet.querySelector('#m-ok').addEventListener('click', closeModal);
+            }
+          );
+          return;
+        }
+
+        const initialDate = defaultDateISO || toLocalDateISO(new Date());
+        let chosenGymId = selectedStartGymId && state.gyms.some(function (g) { return g.id === selectedStartGymId; })
+          ? selectedStartGymId
+          : state.gyms[0].id;
+        let chosenDayId = state.days[0].id;
+
+        function buildDraftExercises(gymId, dayId) {
+          const tplList = (state.plans[gymId] && state.plans[gymId][dayId]) || [];
+          return tplList.map(function (ex) {
+            const count = Math.max(1, Number(ex.sets) || 3);
+            const reps = Math.max(1, Number(ex.reps) || 10);
+            const repsArr = [];
+            for (let i = 0; i < count; i++) repsArr.push(reps);
+            return {
+              templateExId: ex.id,
+              name: ex.name,
+              targetReps: reps,
+              weight: Number(ex.weight) || 0,
+              restSec: Number(ex.restSec) || getDefaultRestSec(),
+              repsText: repsArr.join(', '),
+              comment: ''
+            };
+          });
+        }
+
+        let draftExercises = buildDraftExercises(chosenGymId, chosenDayId);
+
+        const gymOptions = state.gyms.map(function (g) {
+          return '<option value="' + escapeHTML(g.id) + '"' + (g.id === chosenGymId ? ' selected' : '') + '>' + escapeHTML(g.name) + '</option>';
+        }).join('');
+
+        const dayOptions = state.days.map(function (d) {
+          return '<option value="' + escapeHTML(d.id) + '"' + (d.id === chosenDayId ? ' selected' : '') + '>' + escapeHTML(d.name) + '</option>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Training nachtragen</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-past-form">' +
+            '<div class="field">' +
+              '<label for="pw-date">Datum</label>' +
+              '<input id="pw-date" class="input" type="date" value="' + escapeHTML(initialDate) + '" required>' +
+            '</div>' +
+            '<div class="input-row">' +
+              '<div class="field">' +
+                '<label for="pw-gym">Gym</label>' +
+                '<select id="pw-gym" class="select">' + gymOptions + '</select>' +
+              '</div>' +
+              '<div class="field">' +
+                '<label for="pw-day">Trainingstag</label>' +
+                '<select id="pw-day" class="select">' + dayOptions + '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="pw-session-note">Allgemeine Trainingsnotiz (optional)</label>' +
+              '<textarea id="pw-session-note" class="textarea" style="min-height:60px;" placeholder="z. B. wenig Schlaf, gutes Energielevel…"></textarea>' +
+            '</div>' +
+            '<div class="divider"></div>' +
+            '<div id="pw-ex-container"></div>' +
+            '<button type="button" id="pw-add-ex" class="btn btn-secondary btn-sm btn-block" style="margin-bottom: var(--space-3);">+ Weitere Übung ergänzen</button>' +
+            '<div id="pw-err" class="error-msg"></div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            const container = sheet.querySelector('#pw-ex-container');
+            const gymSel = sheet.querySelector('#pw-gym');
+            const daySel = sheet.querySelector('#pw-day');
+            const errEl = sheet.querySelector('#pw-err');
+
+            function syncDraftFromInputs() {
+              draftExercises.forEach(function (ex, idx) {
+                const nEl = container.querySelector('[data-pw-name="' + idx + '"]');
+                const wEl = container.querySelector('[data-pw-w="' + idx + '"]');
+                const rEl = container.querySelector('[data-pw-r="' + idx + '"]');
+                const cEl = container.querySelector('[data-pw-c="' + idx + '"]');
+                if (nEl) ex.name = nEl.value;
+                if (wEl) ex.weight = Math.max(0, parseFloat(wEl.value) || 0);
+                if (rEl) ex.repsText = rEl.value;
+                if (cEl) ex.comment = cEl.value;
+              });
+            }
+
+            function renderDraftList() {
+              if (draftExercises.length === 0) {
+                container.innerHTML = '<div class="empty-box" style="margin-bottom:12px; padding:14px;">Keine Übungen in dieser Auswahl. Ergänze unten eine Übung.</div>';
+                return;
+              }
+              container.innerHTML = draftExercises.map(function (ex, idx) {
+                return '<div class="past-ex-row">' +
+                  '<div class="past-ex-head">' +
+                    '<input class="input" type="text" data-pw-name="' + idx + '" value="' + escapeHTML(ex.name) + '" placeholder="Übungsname" style="padding:7px 10px; font-weight:600;" required>' +
+                    '<button type="button" class="icon-btn danger" data-pw-del="' + idx + '" title="Übung entfernen">&times;</button>' +
+                  '</div>' +
+                  '<div class="input-row">' +
+                    '<div class="field" style="margin-bottom:8px;">' +
+                      '<label>Gewicht (kg)</label>' +
+                      '<input class="input" type="number" step="0.5" min="0" data-pw-w="' + idx + '" value="' + escapeHTML(ex.weight) + '">' +
+                    '</div>' +
+                    '<div class="field" style="margin-bottom:8px;">' +
+                      '<label>Wdh. je Satz (Komma)</label>' +
+                      '<input class="input" type="text" data-pw-r="' + idx + '" value="' + escapeHTML(ex.repsText) + '" placeholder="z. B. 8, 8, 8">' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="field" style="margin-bottom:0;">' +
+                    '<label>Kommentar</label>' +
+                    '<input class="input" type="text" data-pw-c="' + idx + '" value="' + escapeHTML(ex.comment) + '" placeholder="Optionaler Kommentar">' +
+                  '</div>' +
+                '</div>';
+              }).join('');
+
+              container.querySelectorAll('[data-pw-del]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                  syncDraftFromInputs();
+                  const idx = Number(btn.getAttribute('data-pw-del'));
+                  draftExercises.splice(idx, 1);
+                  renderDraftList();
+                });
+              });
+            }
+
+            renderDraftList();
+
+            function onTemplateChange() {
+              chosenGymId = gymSel.value;
+              chosenDayId = daySel.value;
+              draftExercises = buildDraftExercises(chosenGymId, chosenDayId);
+              renderDraftList();
+            }
+
+            gymSel.addEventListener('change', onTemplateChange);
+            daySel.addEventListener('change', onTemplateChange);
+
+            sheet.querySelector('#pw-add-ex').addEventListener('click', function () {
+              syncDraftFromInputs();
+              draftExercises.push({
+                templateExId: null,
+                name: '',
+                targetReps: 10,
+                weight: 0,
+                restSec: getDefaultRestSec(),
+                repsText: '10, 10, 10',
+                comment: ''
+              });
+              renderDraftList();
+            });
+
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+
+            sheet.querySelector('#m-past-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              syncDraftFromInputs();
+              const dateISO = sheet.querySelector('#pw-date').value;
+              if (!dateISO) {
+                errEl.textContent = 'Bitte wähle ein Datum aus.';
+                return;
+              }
+              const validExercises = draftExercises
+                .filter(function (ex) { return ex.name && ex.name.trim().length > 0; })
+                .map(function (ex) {
+                  const nums = (ex.repsText || '')
+                    .split(',')
+                    .map(function (p) { return parseInt(p.trim(), 10); })
+                    .filter(function (n) { return !Number.isNaN(n) && n >= 0; });
+                  const setsArr = nums.length > 0
+                    ? nums.map(function (n) { return { done: n > 0, reps: n, weight: null }; })
+                    : [{ done: true, reps: ex.targetReps || 10, weight: null }];
+                  return {
+                    id: uid('wex'),
+                    templateExId: ex.templateExId || null,
+                    name: ex.name.trim(),
+                    targetReps: ex.targetReps || (setsArr[0] ? setsArr[0].reps : 10),
+                    weight: Math.max(0, Number(ex.weight) || 0),
+                    restSec: ex.restSec || getDefaultRestSec(),
+                    comment: (ex.comment || '').trim(),
+                    adHoc: !ex.templateExId,
+                    sets: setsArr
+                  };
+                });
+
+              if (validExercises.length === 0) {
+                errEl.textContent = 'Bitte trage mindestens eine Übung ein.';
+                return;
+              }
+
+              const gymObj = state.gyms.find(function (g) { return g.id === chosenGymId; });
+              const dayObj = state.days.find(function (d) { return d.id === chosenDayId; });
+              const ts = new Date(dateISO + 'T12:00:00').getTime();
+
+              const sessionNoteVal = (sheet.querySelector('#pw-session-note').value || '').trim();
+
+              state.history.push({
+                id: uid('wo'),
+                dateISO: dateISO,
+                startedAt: ts,
+                finishedAt: ts,
+                gymId: gymObj ? gymObj.id : chosenGymId,
+                gymName: gymObj ? gymObj.name : '',
+                dayId: dayObj ? dayObj.id : chosenDayId,
+                dayName: dayObj ? dayObj.name : '',
+                sessionNote: sessionNoteVal,
+                exercises: validExercises
+              });
+
+              selectedStartDayId = getSuggestedDayId();
+              selectedDiaryDateISO = dateISO;
+              diaryMonthDate = new Date(dateISO + 'T12:00:00');
+              diaryMonthDate.setDate(1);
+              saveState();
+              closeModal();
+              renderDiaryView();
+            });
+          }
+        );
+      }
+
+      function confirmDeleteHistoryEntry(entryId) {
+        const entry = state.history.find(function (h) { return h.id === entryId; });
+        if (!entry) return;
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Eintrag löschen?</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<p class="muted-text" style="margin-top:0;">Möchtest du <strong>' + escapeHTML(entry.dayName) + '</strong> vom ' + escapeHTML(formatDateDE(entry.dateISO)) + ' dauerhaft aus dem Tagebuch entfernen?</p>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+          '</div>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-del').addEventListener('click', function () {
+              state.history = state.history.filter(function (h) { return h.id !== entryId; });
+              saveState();
+              closeModal();
+              renderDiaryView();
+            });
+          }
+        );
+      }
+
+      function openEditHistoryModal(entryId) {
+        const entry = state.history.find(function (h) { return h.id === entryId; });
+        if (!entry) return;
+
+        const exFields = (entry.exercises || []).map(function (ex, exIdx) {
+          const repsStr = (ex.sets || []).map(function (s) { return s.done ? s.reps : 0; }).join(', ');
+          return '<div style="padding:10px; background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; margin-bottom:10px;">' +
+            '<div style="font-weight:600; margin-bottom:8px;">' + escapeHTML(ex.name) + '</div>' +
+            '<div class="input-row">' +
+              '<div class="field" style="margin-bottom:8px;">' +
+                '<label>Gewicht (kg)</label>' +
+                '<input class="input" type="number" step="0.5" min="0" data-edit-w="' + exIdx + '" value="' + escapeHTML(ex.weight) + '">' +
+              '</div>' +
+              '<div class="field" style="margin-bottom:8px;">' +
+                '<label>Wdh. je Satz (Komma)</label>' +
+                '<input class="input" type="text" data-edit-r="' + exIdx + '" value="' + escapeHTML(repsStr) + '">' +
+              '</div>' +
+            '</div>' +
+            '<div class="field" style="margin-bottom:0;">' +
+              '<label>Kommentar</label>' +
+              '<input class="input" type="text" data-edit-c="' + exIdx + '" value="' + escapeHTML(ex.comment || '') + '" placeholder="Optionaler Kommentar">' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Eintrag bearbeiten</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-edit-log-form">' +
+            '<div class="field">' +
+              '<label for="el-date">Datum</label>' +
+              '<input id="el-date" class="input" type="date" value="' + escapeHTML(entry.dateISO) + '" required>' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="el-session-note">Allgemeine Trainingsnotiz</label>' +
+              '<textarea id="el-session-note" class="textarea" style="min-height:60px;" placeholder="Optionaler Kommentar zur gesamten Einheit…">' + escapeHTML(entry.sessionNote || '') + '</textarea>' +
+            '</div>' +
+            exFields +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-edit-log-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              const newDate = sheet.querySelector('#el-date').value;
+              if (newDate) entry.dateISO = newDate;
+              const sNoteEl = sheet.querySelector('#el-session-note');
+              if (sNoteEl) entry.sessionNote = sNoteEl.value.trim();
+
+              entry.exercises.forEach(function (ex, exIdx) {
+                const wInput = sheet.querySelector('[data-edit-w="' + exIdx + '"]');
+                const rInput = sheet.querySelector('[data-edit-r="' + exIdx + '"]');
+                const cInput = sheet.querySelector('[data-edit-c="' + exIdx + '"]');
+
+                if (wInput) ex.weight = Math.max(0, parseFloat(wInput.value) || 0);
+                if (cInput) ex.comment = cInput.value.trim();
+                if (rInput) {
+                  const parts = rInput.value.split(',').map(function (p) { return parseInt(p.trim(), 10); });
+                  ex.sets = parts.filter(function (n) { return !Number.isNaN(n); }).map(function (n, idx) {
+                    const prev = ex.sets[idx];
+                    return {
+                      done: n > 0,
+                      reps: Math.max(0, n),
+                      weight: prev ? prev.weight : null
+                    };
+                  });
+                }
+              });
+
+              selectedDiaryDateISO = entry.dateISO;
+              saveState();
+              closeModal();
+              renderDiaryView();
+            });
+          }
+        );
+      }
+
+      // =========================================================
+      // TAB 4: EINSTELLUNGEN (THEME, TIMER, WAKE LOCK & BACKUP)
+      // =========================================================
+      function renderSettingsView() {
+        ensureSettings();
+        const topBar = document.getElementById('top-bar-content');
+        const main = document.getElementById('app-main');
+        const currentTheme = state.settings.theme === 'light' ? 'light' : 'dark';
+        const defaultRest = getDefaultRestSec();
+        const keepAwake = state.settings.keepAwake;
+        const timerSound = state.settings.timerSound;
+
+        topBar.innerHTML = '<h1 class="page-title">Einstellungen</h1>';
+
+        main.innerHTML =
+          '<section class="card">' +
+            '<h2 class="section-heading">Erscheinungsbild</h2>' +
+            '<div class="segmented-control" role="radiogroup" aria-label="Erscheinungsbild wählen">' +
+              '<button type="button" class="seg-btn' + (currentTheme === 'dark' ? ' active' : '') + '" data-set-theme="dark">Dunkel</button>' +
+              '<button type="button" class="seg-btn' + (currentTheme === 'light' ? ' active' : '') + '" data-set-theme="light">Hell</button>' +
+            '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<h2 class="section-heading">Training &amp; Timer</h2>' +
+            '<div style="margin-bottom: var(--space-4);">' +
+              '<div class="setting-label" style="margin-bottom:4px;">Standard-Pausenzeit</div>' +
+              '<div class="setting-desc" style="margin-bottom:10px;">Vorgabe für neu angelegte und spontane Übungen</div>' +
+              '<div class="segmented-control cols-3" role="radiogroup" aria-label="Standard-Pausenzeit wählen">' +
+                '<button type="button" class="seg-btn' + (defaultRest === 90 ? ' active' : '') + '" data-set-rest="90">90 s</button>' +
+                '<button type="button" class="seg-btn' + (defaultRest === 120 ? ' active' : '') + '" data-set-rest="120">120 s</button>' +
+                '<button type="button" class="seg-btn' + (defaultRest === 150 ? ' active' : '') + '" data-set-rest="150">150 s</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="setting-row">' +
+              '<div class="setting-info">' +
+                '<div class="setting-label">Display wach halten</div>' +
+                '<div class="setting-desc">Verhindert automatisches Abdunkeln während eines laufenden Trainings (Screen Wake Lock).</div>' +
+              '</div>' +
+              '<label class="switch" aria-label="Display wach halten">' +
+                '<input type="checkbox" id="toggle-keep-awake"' + (keepAwake ? ' checked' : '') + '>' +
+                '<span class="switch-track"></span>' +
+              '</label>' +
+            '</div>' +
+            '<div class="setting-row">' +
+              '<div class="setting-info">' +
+                '<div class="setting-label">Signalton am Pausenende</div>' +
+                '<div class="setting-desc">Dezenter Ton, sobald die Ziel-Pausenzeit erreicht ist (unterbricht keine Hintergrundmusik).</div>' +
+              '</div>' +
+              '<label class="switch" aria-label="Signalton am Pausenende">' +
+                '<input type="checkbox" id="toggle-timer-sound"' + (timerSound ? ' checked' : '') + '>' +
+                '<span class="switch-track"></span>' +
+              '</label>' +
+            '</div>' +
+          '</section>' +
+          '<section class="card">' +
+            '<h2 class="section-heading">Datensicherung (JSON-Backup)</h2>' +
+            '<p class="muted-text" style="margin-top:0;">Sichere regelmäßig deine Trainingspläne und dein Tagebuch als JSON-Datei (z. B. in iCloud Drive) oder stelle ein bestehendes Backup wieder her.</p>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<button type="button" id="backup-export-btn" class="btn btn-secondary btn-sm">Backup exportieren</button>' +
+              '<button type="button" id="backup-import-btn" class="btn btn-secondary btn-sm">Backup importieren</button>' +
+            '</div>' +
+          '</section>';
+
+        main.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const newTheme = btn.getAttribute('data-set-theme');
+            state.settings.theme = newTheme === 'light' ? 'light' : 'dark';
+            saveState();
+            applyTheme();
+            renderSettingsView();
+          });
+        });
+
+        main.querySelectorAll('[data-set-rest]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const sec = Number(btn.getAttribute('data-set-rest'));
+            if ([90, 120, 150].includes(sec)) {
+              state.settings.defaultRestSec = sec;
+              saveState();
+              renderSettingsView();
+            }
+          });
+        });
+
+        document.getElementById('toggle-keep-awake').addEventListener('change', function (e) {
+          state.settings.keepAwake = Boolean(e.target.checked);
+          saveState();
+          syncWakeLock();
+        });
+
+        document.getElementById('toggle-timer-sound').addEventListener('change', function (e) {
+          state.settings.timerSound = Boolean(e.target.checked);
+          saveState();
+          if (state.settings.timerSound) {
+            playTimerEndChime();
+          }
+        });
+
+        document.getElementById('backup-export-btn').addEventListener('click', openExportBackupModal);
+        document.getElementById('backup-import-btn').addEventListener('click', openImportBackupModal);
+      }
+
+      // Init app
+      loadState();
+      render();
     })();
   </script>
 </body>

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Trainingsplan">
+  <meta name="apple-mobile-web-app-title" content="Workout Plan">
   <meta name="theme-color" content="#000000">
-  <title>Trainingsplan</title>
+  <title>Workout Plan</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b0c0e'/%3E%3Cpath d='M42 72v36M60 56v68M120 56v68M138 72v36M60 90h60' stroke='%23e11d48' stroke-width='13' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Trainingsplan%22%2C%22short_name%22%3A%22Training%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%7D">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Workout%20Plan%22%2C%22short_name%22%3A%22Workout%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%23000000%22%7D">
   <style>
     :root {
       --bg: #000000;
@@ -121,8 +121,50 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-3);
+      gap: var(--space-2);
       min-height: 36px;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .note-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .note-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .note-icon-btn:hover {
+      color: var(--ink);
+    }
+
+    .note-icon-btn.has-note {
+      background: var(--brand-soft);
+      border-color: var(--brand-border);
+      color: var(--brand-hover);
     }
 
     .page-title {
@@ -415,13 +457,23 @@
       padding-bottom: 0;
     }
 
-    /* Active Workout (StrongLifts Style) */
-    .exercise-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    /* Active Workout (Single Grouped Card with Dividers) */
+    .exercise-group-card {
       padding: var(--space-4);
-      margin-bottom: var(--space-4);
+    }
+
+    .exercise-item {
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exercise-item:first-child {
+      padding-top: 0;
+    }
+
+    .exercise-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .ex-header {
@@ -430,7 +482,7 @@
       justify-content: space-between;
       gap: var(--space-3);
       cursor: pointer;
-      padding-bottom: var(--space-2);
+      padding-bottom: var(--space-1);
       user-select: none;
       -webkit-user-select: none;
     }
@@ -494,14 +546,8 @@
       font-size: 12px;
       color: var(--muted);
       margin-bottom: var(--space-3);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .last-time-comment {
-      color: var(--ink-secondary);
-      font-style: italic;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
     }
 
     .ex-comment-preview {
@@ -1396,39 +1442,39 @@
   <main class="app-shell" id="app-main"></main>
 
   <!-- Floating Rest Timer Bar -->
-  <div id="rest-timer-bar" class="timer-bar" role="region" aria-label="Pausen-Timer">
+  <div id="rest-timer-bar" class="timer-bar" role="region" aria-label="Rest Timer">
     <div class="timer-top">
       <div class="timer-main-text">
         <span id="timer-elapsed" class="timer-elapsed">0m00s</span>
-        <span id="timer-target" class="timer-target">Pause 2:00</span>
+        <span id="timer-target" class="timer-target">Rest 2:00</span>
       </div>
-      <button type="button" id="timer-close-btn" class="timer-close" aria-label="Timer schließen">&times;</button>
+      <button type="button" id="timer-close-btn" class="timer-close" aria-label="Close timer">&times;</button>
     </div>
     <div class="timer-track">
       <div id="timer-fill" class="timer-fill"></div>
     </div>
   </div>
 
-  <!-- Bottom Tab Navigation (iOS Liquid Glass Slider) -->
+  <!-- Bottom Tab Navigation (iOS Liquid Glass Slider: Plan, Diary, Workout, Settings) -->
   <div class="bottom-nav-wrap">
-    <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptnavigation">
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
       <div class="bottom-nav-inner" id="bottom-nav-inner">
         <div class="nav-slider" id="nav-slider" aria-hidden="true"></div>
-        <button type="button" class="nav-btn active" data-tab="workout" data-index="0">
-          <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
-          <span>Training</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="plan" data-index="1">
+        <button type="button" class="nav-btn" data-tab="plan" data-index="0">
           <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
           <span>Plan</span>
         </button>
-        <button type="button" class="nav-btn" data-tab="diary" data-index="2">
+        <button type="button" class="nav-btn" data-tab="diary" data-index="1">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          <span>Tagebuch</span>
+          <span>Diary</span>
+        </button>
+        <button type="button" class="nav-btn active" data-tab="workout" data-index="2">
+          <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+          <span>Workout</span>
         </button>
         <button type="button" class="nav-btn" data-tab="settings" data-index="3">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Einstellungen</span>
+          <span>Settings</span>
         </button>
       </div>
     </nav>
@@ -1458,35 +1504,35 @@
             { id: gymPagId, name: 'PAG' }
           ],
           days: [
-            { id: dayLegsId, name: 'Beine' },
-            { id: dayPushId, name: 'Brust & Schulter' },
-            { id: dayBackId, name: 'Rücken' }
+            { id: dayLegsId, name: 'Legs' },
+            { id: dayPushId, name: 'Chest & Shoulders' },
+            { id: dayBackId, name: 'Back' }
           ],
           // plans[gymId][dayId] = [ { id, name, sets, reps, weight, restSec } ]
           plans: {
             [gymPagId]: {
               [dayLegsId]: [
-                { id: 'ex_beinpresse', name: 'Beinpresse', sets: 4, reps: 8, weight: 0, restSec: 150 },
-                { id: 'ex_rum_kh', name: 'Rum. Kreuzheb.', sets: 3, reps: 10, weight: 0, restSec: 120 },
-                { id: 'ex_beinstrecker', name: 'Beinstrecker', sets: 3, reps: 12, weight: 0, restSec: 90 },
-                { id: 'ex_waden', name: 'Waden', sets: 3, reps: 12, weight: 0, restSec: 90 }
+                { id: 'ex_beinpresse', name: 'Leg Press', sets: 4, reps: 8, weight: 0, restSec: 150 },
+                { id: 'ex_rum_kh', name: 'Rom. Deadlift', sets: 3, reps: 10, weight: 0, restSec: 120 },
+                { id: 'ex_beinstrecker', name: 'Leg Extension', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_waden', name: 'Calves', sets: 3, reps: 12, weight: 0, restSec: 90 }
               ],
               [dayPushId]: [
-                { id: 'ex_bankdruecken', name: 'Bankdrücken', sets: 7, reps: 5, weight: 0, restSec: 150, noteHint: '4+3×5' },
-                { id: 'ex_schulterdruecken', name: 'Schulterdrücken', sets: 3, reps: 8, weight: 0, restSec: 120 },
-                { id: 'ex_kh_schraeg', name: 'KH-Schrägbank', sets: 3, reps: 8, weight: 0, restSec: 120 },
-                { id: 'ex_butterfly', name: 'Butterfly', sets: 3, reps: 12, weight: 0, restSec: 90 }
+                { id: 'ex_bankdruecken', name: 'Bench Press', sets: 7, reps: 5, weight: 0, restSec: 150, noteHint: '4+3×5' },
+                { id: 'ex_schulterdruecken', name: 'Overhead Press', sets: 3, reps: 8, weight: 0, restSec: 120 },
+                { id: 'ex_kh_schraeg', name: 'DB Incline Bench', sets: 3, reps: 8, weight: 0, restSec: 120 },
+                { id: 'ex_butterfly', name: 'Chest Fly', sets: 3, reps: 12, weight: 0, restSec: 90 }
               ],
               [dayBackId]: [
-                { id: 'ex_klimmzug', name: 'Klimmzug', sets: 3, reps: 10, weight: 0, restSec: 120 },
-                { id: 'ex_latzug', name: 'Latzug', sets: 3, reps: 12, weight: 0, restSec: 90 },
-                { id: 'ex_rudern', name: 'Rudern', sets: 3, reps: 12, weight: 0, restSec: 90 },
-                { id: 'ex_bizeps_trizeps', name: 'Bizeps/Trizeps', sets: 3, reps: 12, weight: 0, restSec: 90 }
+                { id: 'ex_klimmzug', name: 'Pull-Up', sets: 3, reps: 10, weight: 0, restSec: 120 },
+                { id: 'ex_latzug', name: 'Lat Pulldown', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_rudern', name: 'Row', sets: 3, reps: 12, weight: 0, restSec: 90 },
+                { id: 'ex_bizeps_trizeps', name: 'Biceps/Triceps', sets: 3, reps: 12, weight: 0, restSec: 90 }
               ]
             }
           },
           activeWorkout: null,
-          // history: [ { id, dateISO ('YYYY-MM-DD'), startedAt, finishedAt, gymId, gymName, dayId, dayName, exercises: [...] } ]
+          // history: [ { id, dateISO ('YYYY-MM-DD'), startedAt, finishedAt, gymId, gymName, dayId, dayName, sessionNote, exercises: [...] } ]
           history: [],
           restTimer: null, // { startedAt: number, targetSec: number, chimePlayed?: boolean }
           settings: {
@@ -1641,23 +1687,23 @@
         return y + '-' + m + '-' + d;
       }
 
-      function formatDateDE(dateISO) {
+      function formatDateEN(dateISO) {
         if (!dateISO) return '';
-        const parts = dateISO.split('-');
-        if (parts.length !== 3) return dateISO;
-        return parts[2] + '.' + parts[1] + '.' + parts[0];
+        const d = new Date(dateISO + 'T12:00:00');
+        if (Number.isNaN(d.getTime())) return dateISO;
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
 
-      function formatShortDateDE(dateISO) {
+      function formatShortDateEN(dateISO) {
         if (!dateISO) return '';
-        const parts = dateISO.split('-');
-        if (parts.length !== 3) return dateISO;
-        return parts[2] + '.' + parts[1] + '.';
+        const d = new Date(dateISO + 'T12:00:00');
+        if (Number.isNaN(d.getTime())) return dateISO;
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       }
 
       function formatWeight(w) {
         const num = Number(w) || 0;
-        return num.toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' kg';
+        return num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' kg';
       }
 
       function formatRest(sec) {
@@ -1799,7 +1845,7 @@
             });
           });
         });
-        return names.sort(function (a, b) { return a.localeCompare(b, 'de'); });
+        return names.sort(function (a, b) { return a.localeCompare(b, 'en'); });
       }
 
       // Modal management
@@ -1850,7 +1896,7 @@
         const elapsedSec = Math.max(0, (Date.now() - state.restTimer.startedAt) / 1000);
         const target = state.restTimer.targetSec;
         timerElapsedEl.textContent = formatElapsed(elapsedSec);
-        timerTargetEl.textContent = 'Pause ' + formatRest(target);
+        timerTargetEl.textContent = 'Rest ' + formatRest(target);
         const pct = Math.min(100, (elapsedSec / target) * 100);
         timerFillEl.style.width = pct + '%';
         if (elapsedSec >= target) {
@@ -1892,8 +1938,8 @@
         syncWakeLock();
       });
 
-      // Navigation (iOS Liquid Glass Slider)
-      const tabOrder = ['workout', 'plan', 'diary', 'settings'];
+      // Navigation (iOS Liquid Glass Slider: Plan, Diary, Workout, Settings)
+      const tabOrder = ['plan', 'diary', 'workout', 'settings'];
       const navButtons = document.querySelectorAll('.nav-btn');
       const navInner = document.getElementById('bottom-nav-inner');
       const navSlider = document.getElementById('nav-slider');
@@ -2004,18 +2050,17 @@
       }
 
       // =========================================================
-      // TAB 1A: WORKOUT START SCREEN
+      // TAB: WORKOUT START SCREEN
       // =========================================================
       function renderWorkoutStart() {
         const topBar = document.getElementById('top-bar-content');
         const main = document.getElementById('app-main');
         const suggestedDayId = getSuggestedDayId();
 
-        topBar.innerHTML = '<h1 class="page-title">Aktuelles Training</h1>' +
-          '<span class="badge">Bereit</span>';
+        topBar.innerHTML = '<h1 class="page-title">Current Workout</h1>';
 
         if (!state.gyms.length || !state.days.length) {
-          main.innerHTML = '<div class="card"><div class="empty-box">Lege zuerst im Tab <strong>Trainingsplan</strong> mindestens ein Gym und einen Trainingstag an.</div></div>';
+          main.innerHTML = '<div class="card"><div class="empty-box">First create at least one gym and one training day in the <strong>Plan</strong> tab.</div></div>';
           return;
         }
 
@@ -2028,12 +2073,12 @@
           const isActive = d.id === selectedStartDayId;
           const isSuggested = d.id === suggestedDayId;
           const lastDate = getLastTrainedDateForDay(d.id);
-          const metaText = lastDate ? 'Zuletzt: ' + formatDateDE(lastDate) : 'Noch nie trainiert';
+          const metaText = lastDate ? 'Last: ' + formatDateEN(lastDate) : 'Never trained';
           return '<button type="button" class="day-option' + (isActive ? ' active' : '') + '" data-select-day="' + escapeHTML(d.id) + '">' +
             '<div>' +
               '<div class="day-option-title">' +
                 '<span>' + escapeHTML(d.name) + '</span>' +
-                (isSuggested ? '<span class="badge badge-brand">Empfohlen</span>' : '') +
+                (isSuggested ? '<span class="badge badge-brand">Recommended</span>' : '') +
               '</div>' +
               '<div class="day-option-meta">' + escapeHTML(metaText) + '</div>' +
             '</div>' +
@@ -2044,7 +2089,7 @@
         const planExercises = (state.plans[selectedStartGymId] && state.plans[selectedStartGymId][selectedStartDayId]) || [];
         let previewHTML = '';
         if (planExercises.length === 0) {
-          previewHTML = '<div class="empty-box">Für diese Kombination sind noch keine Übungen hinterlegt.</div>';
+          previewHTML = '<div class="empty-box">No exercises set up for this combination yet.</div>';
         } else {
           previewHTML = '<ul class="preview-list">' + planExercises.map(function (ex) {
             const setLabel = ex.noteHint ? ex.noteHint : (ex.sets + '×' + ex.reps);
@@ -2066,10 +2111,10 @@
             '<div class="day-option-list">' + dayCards + '</div>' +
           '</section>' +
           '<section class="card">' +
-            '<h2 class="section-heading">Übungen</h2>' +
+            '<h2 class="section-heading">Exercises</h2>' +
             previewHTML +
           '</section>' +
-          '<button type="button" id="start-workout-btn" class="btn btn-primary btn-block btn-lg">Training starten</button>';
+          '<button type="button" id="start-workout-btn" class="btn btn-primary btn-block btn-lg">Start Workout</button>';
 
         main.querySelectorAll('[data-select-gym]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -2111,7 +2156,7 @@
             name: ex.name,
             targetReps: targetReps,
             weight: Number(ex.weight) || 0,
-            restSec: Number(ex.restSec) || 120,
+            restSec: Number(ex.restSec) || getDefaultRestSec(),
             noteHint: ex.noteHint || '',
             comment: '',
             adHoc: false,
@@ -2136,100 +2181,93 @@
       }
 
       // =========================================================
-      // TAB 1B: ACTIVE WORKOUT (STRONGLIFTS STYLE)
+      // TAB: ACTIVE WORKOUT (STRONGLIFTS STYLE)
       // =========================================================
       function renderActiveWorkout() {
         const wo = state.activeWorkout;
         const topBar = document.getElementById('top-bar-content');
         const main = document.getElementById('app-main');
+        const hasNote = Boolean(wo.sessionNote && wo.sessionNote.trim());
 
         topBar.innerHTML =
           '<div style="display:flex; align-items:center; gap:8px; min-width:0;">' +
             '<h1 class="page-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHTML(wo.dayName) + '</h1>' +
             '<span class="badge badge-brand">' + escapeHTML(wo.gymName) + '</span>' +
           '</div>' +
-          '<button type="button" id="cancel-workout-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); white-space:nowrap;">Training Abbrechen</button>';
+          '<div class="top-bar-actions">' +
+            '<button type="button" id="session-note-btn" class="note-icon-btn' + (hasNote ? ' has-note' : '') + '" aria-label="Workout note" title="Workout note">' +
+              '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>' +
+            '</button>' +
+            '<button type="button" id="cancel-workout-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); white-space:nowrap;">Cancel Workout</button>' +
+          '</div>';
 
+        document.getElementById('session-note-btn').addEventListener('click', openSessionNoteModal);
         document.getElementById('cancel-workout-btn').addEventListener('click', confirmCancelWorkout);
 
         let html = '';
         if (wo.exercises.length === 0) {
-          html += '<div class="card"><div class="empty-box">Keine Übungen in diesem Training. Füge unten eine spontane Übung hinzu.</div></div>';
-        }
+          html += '<div class="card"><div class="empty-box">No exercises in this workout. Add a spontaneous exercise below.</div></div>';
+        } else {
+          let itemsHTML = '';
+          wo.exercises.forEach(function (ex, exIdx) {
+            const lastInfo = getLastTimeInfoForExercise(ex.name, wo.gymId);
+            let lastLine = 'Last time: No previous entry';
+            if (lastInfo) {
+              lastLine = 'Last time (' + formatShortDateEN(lastInfo.dateISO) + '): ' +
+                formatWeight(lastInfo.weight) + ' · ' + lastInfo.repsList.join(' / ') +
+                (lastInfo.comment ? ' · "' + lastInfo.comment + '"' : '');
+            }
 
-        wo.exercises.forEach(function (ex, exIdx) {
-          const lastInfo = getLastTimeInfoForExercise(ex.name, wo.gymId);
-          const lastText = lastInfo
-            ? 'Letztes Mal (' + formatShortDateDE(lastInfo.dateISO) + '): ' + formatWeight(lastInfo.weight) + ' · ' + lastInfo.repsList.join(' / ')
-            : 'Letztes Mal: Noch kein Eintrag';
-          const lastCommentHTML = (lastInfo && lastInfo.comment)
-            ? '<span class="last-time-comment">Kommentar: „' + escapeHTML(lastInfo.comment) + '“</span>'
-            : '';
+            const setCountLabel = ex.sets.length + '×' + ex.targetReps;
+            const specsStr = setCountLabel + ' ' + formatWeight(ex.weight) + ', ' + formatRest(ex.restSec);
 
-          const setCountLabel = ex.sets.length + '×' + ex.targetReps;
-          const specsStr = setCountLabel + ' ' + formatWeight(ex.weight) + ', ' + formatRest(ex.restSec);
+            const circlesHTML = ex.sets.map(function (s, sIdx) {
+              const displayVal = s.done ? s.reps : ex.targetReps;
+              const customW = (s.weight != null && Number(s.weight) !== Number(ex.weight));
+              return '<div class="set-slot">' +
+                '<button type="button" class="set-circle' + (s.done ? ' done' : '') + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" aria-label="Set ' + (sIdx + 1) + '">' +
+                  escapeHTML(displayVal) +
+                '</button>' +
+                (customW ? '<span class="set-weight-tag">' + escapeHTML(formatWeight(s.weight)) + '</span>' : '') +
+              '</div>';
+            }).join('') +
+              '<div class="set-slot">' +
+                '<button type="button" class="set-circle add-set" data-add-set="' + exIdx + '" aria-label="Add extra set">+</button>' +
+              '</div>';
 
-          const circlesHTML = ex.sets.map(function (s, sIdx) {
-            const displayVal = s.done ? s.reps : ex.targetReps;
-            const customW = (s.weight != null && Number(s.weight) !== Number(ex.weight));
-            return '<div class="set-slot">' +
-              '<button type="button" class="set-circle' + (s.done ? ' done' : '') + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" aria-label="Satz ' + (sIdx + 1) + '">' +
-                escapeHTML(displayVal) +
-              '</button>' +
-              (customW ? '<span class="set-weight-tag">' + escapeHTML(formatWeight(s.weight)) + '</span>' : '') +
-            '</div>';
-          }).join('') +
-            '<div class="set-slot">' +
-              '<button type="button" class="set-circle add-set" data-add-set="' + exIdx + '" aria-label="Zusatzsatz hinzufügen">+</button>' +
-            '</div>';
-
-          html +=
-            '<article class="exercise-card">' +
-              '<div class="ex-header" data-edit-ex="' + exIdx + '">' +
-                '<div class="ex-title-wrap">' +
-                  '<div class="ex-name">' +
-                    '<span>' + escapeHTML(ex.name) + '</span>' +
-                    (ex.adHoc ? '<span class="badge">Spontan</span>' : '') +
-                    (ex.swapped ? '<span class="badge">Getauscht</span>' : '') +
+            itemsHTML +=
+              '<article class="exercise-item">' +
+                '<div class="ex-header" data-edit-ex="' + exIdx + '">' +
+                  '<div class="ex-title-wrap">' +
+                    '<div class="ex-name">' +
+                      '<span>' + escapeHTML(ex.name) + '</span>' +
+                      (ex.adHoc ? '<span class="badge">Spontaneous</span>' : '') +
+                      (ex.swapped ? '<span class="badge">Swapped</span>' : '') +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="ex-specs">' +
+                    '<span>' + escapeHTML(specsStr) + '</span>' +
+                    '<span class="chevron">&rsaquo;</span>' +
                   '</div>' +
                 '</div>' +
-                '<div class="ex-specs">' +
-                  '<span>' + escapeHTML(specsStr) + '</span>' +
-                  '<span class="chevron">&rsaquo;</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="last-time-bar">' +
-                '<span>' + escapeHTML(lastText) + '</span>' +
-                lastCommentHTML +
-              '</div>' +
-              (ex.comment
-                ? '<div class="ex-comment-preview" data-edit-ex="' + exIdx + '">Notiz: ' + escapeHTML(ex.comment) + '</div>'
-                : '') +
-              '<div class="sets-row">' + circlesHTML + '</div>' +
-            '</article>';
-        });
+                '<div class="last-time-bar">' + escapeHTML(lastLine) + '</div>' +
+                (ex.comment
+                  ? '<div class="ex-comment-preview" data-edit-ex="' + exIdx + '">Note: ' + escapeHTML(ex.comment) + '</div>'
+                  : '') +
+                '<div class="sets-row">' + circlesHTML + '</div>' +
+              '</article>';
+          });
+
+          html += '<section class="card exercise-group-card">' + itemsHTML + '</section>';
+        }
 
         html +=
-          '<section class="card">' +
-            '<div class="field" style="margin-bottom:0;">' +
-              '<label for="wo-session-note">Allgemeine Trainingsnotiz</label>' +
-              '<textarea id="wo-session-note" class="textarea" style="min-height:64px;" placeholder="z. B. wenig Schlaf, gutes Energielevel…">' + escapeHTML(wo.sessionNote || '') + '</textarea>' +
-            '</div>' +
-          '</section>' +
-          '<button type="button" id="add-adhoc-ex-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-4);">Spontane Übung hinzufügen</button>' +
-          '<button type="button" id="finish-workout-btn" class="btn btn-primary btn-block btn-lg">Workout beenden & speichern</button>';
+          '<button type="button" id="add-adhoc-ex-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-4);">Add Spontaneous Exercise</button>' +
+          '<button type="button" id="finish-workout-btn" class="btn btn-primary btn-block btn-lg">Finish &amp; Save Workout</button>';
 
         main.innerHTML = html;
 
-        const sessionNoteEl = document.getElementById('wo-session-note');
-        if (sessionNoteEl) {
-          sessionNoteEl.addEventListener('input', function () {
-            state.activeWorkout.sessionNote = sessionNoteEl.value;
-            saveState();
-          });
-        }
-
-        // Bind exercise header clicks (comment + spontaneous weight change)
+        // Bind exercise header clicks (comment + spontaneous weight change + swap + history)
         main.querySelectorAll('[data-edit-ex]').forEach(function (el) {
           el.addEventListener('click', function () {
             openExerciseDetailModal(Number(el.getAttribute('data-edit-ex')));
@@ -2289,7 +2327,7 @@
             }
           }
 
-          btn.addEventListener('pointerup', function (e) {
+          btn.addEventListener('pointerup', function () {
             clearPress();
             if (longPressTriggered || pointerMoved) return;
             handleSetShortTap(exIdx, setIdx);
@@ -2301,6 +2339,38 @@
 
         document.getElementById('add-adhoc-ex-btn').addEventListener('click', openAddAdHocExerciseModal);
         document.getElementById('finish-workout-btn').addEventListener('click', confirmFinishWorkout);
+      }
+
+      function openSessionNoteModal() {
+        const wo = state.activeWorkout;
+        if (!wo) return;
+        openModal(
+          '<div class="modal-header">' +
+            '<h3 class="modal-title">Workout Note</h3>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
+          '</div>' +
+          '<form id="m-session-note-form">' +
+            '<div class="field">' +
+              '<label for="m-sn-text">General note for this session</label>' +
+              '<textarea id="m-sn-text" class="textarea" placeholder="e.g. little sleep, great energy level…">' + escapeHTML(wo.sessionNote || '') + '</textarea>' +
+            '</div>' +
+            '<div class="modal-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
+            '</div>' +
+          '</form>',
+          function (sheet) {
+            sheet.querySelector('#m-close').addEventListener('click', closeModal);
+            sheet.querySelector('#m-cancel').addEventListener('click', closeModal);
+            sheet.querySelector('#m-session-note-form').addEventListener('submit', function (e) {
+              e.preventDefault();
+              wo.sessionNote = sheet.querySelector('#m-sn-text').value.trim();
+              saveState();
+              closeModal();
+              renderActiveWorkout();
+            });
+          }
+        );
       }
 
       function handleSetShortTap(exIdx, setIdx) {
@@ -2334,33 +2404,33 @@
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">' + escapeHTML(ex.name) + ' – Satz ' + (setIdx + 1) + '</h3>' +
+            '<h3 class="modal-title">' + escapeHTML(ex.name) + ' – Set ' + (setIdx + 1) + '</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-set-form">' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="m-set-reps">Wiederholungen</label>' +
+                '<label for="m-set-reps">Reps</label>' +
                 '<input id="m-set-reps" class="input" type="number" min="0" step="1" value="' + escapeHTML(currentReps) + '" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="m-set-weight">Gewicht nur für diesen Satz (kg)</label>' +
+                '<label for="m-set-weight">Weight for this set only (kg)</label>' +
                 '<input id="m-set-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(effectiveWeight) + '" required>' +
               '</div>' +
             '</div>' +
             '<div class="quick-step-row" style="margin-bottom: var(--space-3);">' +
-              '<button type="button" class="quick-step-btn" data-w-delta="-2.5">−2,5</button>' +
-              '<button type="button" class="quick-step-btn" data-w-delta="-1.25">−1,25</button>' +
-              '<button type="button" class="quick-step-btn" data-w-delta="1.25">+1,25</button>' +
-              '<button type="button" class="quick-step-btn" data-w-delta="2.5">+2,5</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="-2.5">−2.5</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="-1.25">−1.25</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="1.25">+1.25</button>' +
+              '<button type="button" class="quick-step-btn" data-w-delta="2.5">+2.5</button>' +
               '<button type="button" class="quick-step-btn" data-w-delta="5">+5 kg</button>' +
             '</div>' +
-            '<p class="muted-text" style="margin-top:0;">Übungs-Standard heute: ' + escapeHTML(formatWeight(ex.weight)) + '. Weicht das Gewicht ab, erscheint es klein unter dem Satz-Kreis.</p>' +
+            '<p class="muted-text" style="margin-top:0;">Exercise default today: ' + escapeHTML(formatWeight(ex.weight)) + '. If this set differs, its weight appears below the circle.</p>' +
             '<div class="modal-actions" style="justify-content: space-between;">' +
-              '<button type="button" class="btn btn-danger btn-sm" id="m-set-reset">Satz zurücksetzen</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" id="m-set-reset">Reset Set</button>' +
               '<div style="display:flex; gap:8px;">' +
-                '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-                '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+                '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+                '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
               '</div>' +
             '</div>' +
           '</form>',
@@ -2410,16 +2480,16 @@
         if (histList.length > 0) {
           historyHTML =
             '<div class="divider"></div>' +
-            '<div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Verlauf (letzte ' + histList.length + ' Einheiten)</div>' +
+            '<div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">History (last ' + histList.length + ' sessions)</div>' +
             '<div class="ex-history-list">' +
               histList.map(function (h) {
                 return '<div class="ex-history-row">' +
                   '<div class="ex-history-top">' +
-                    '<span>' + escapeHTML(formatDateDE(h.dateISO)) + (h.gymName ? ' · ' + escapeHTML(h.gymName) : '') + '</span>' +
+                    '<span>' + escapeHTML(formatDateEN(h.dateISO)) + (h.gymName ? ' · ' + escapeHTML(h.gymName) : '') + '</span>' +
                     '<span>' + escapeHTML(formatWeight(h.weight)) + '</span>' +
                   '</div>' +
-                  '<div class="ex-history-reps">Wdh.: ' + escapeHTML(h.repsList.join(' / ')) + '</div>' +
-                  (h.comment ? '<div class="ex-history-note">„' + escapeHTML(h.comment) + '“</div>' : '') +
+                  '<div class="ex-history-reps">Reps: ' + escapeHTML(h.repsList.join(' / ')) + '</div>' +
+                  (h.comment ? '<div class="ex-history-note">"' + escapeHTML(h.comment) + '"</div>' : '') +
                 '</div>';
               }).join('') +
             '</div>';
@@ -2432,33 +2502,33 @@
           '</div>' +
           '<form id="m-ex-form">' +
             '<div class="field">' +
-              '<label for="m-ex-weight">Gewicht heute (kg)</label>' +
+              '<label for="m-ex-weight">Weight today (kg)</label>' +
               '<input id="m-ex-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(ex.weight) + '" required>' +
               '<div class="quick-step-row">' +
-                '<button type="button" class="quick-step-btn" data-ex-delta="-2.5">−2,5</button>' +
-                '<button type="button" class="quick-step-btn" data-ex-delta="-1.25">−1,25</button>' +
-                '<button type="button" class="quick-step-btn" data-ex-delta="1.25">+1,25</button>' +
-                '<button type="button" class="quick-step-btn" data-ex-delta="2.5">+2,5</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="-2.5">−2.5</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="-1.25">−1.25</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="1.25">+1.25</button>' +
+                '<button type="button" class="quick-step-btn" data-ex-delta="2.5">+2.5</button>' +
                 '<button type="button" class="quick-step-btn" data-ex-delta="5">+5 kg</button>' +
               '</div>' +
             '</div>' +
             (!ex.adHoc && !ex.swapped
               ? '<label class="checkbox-row">' +
                   '<input type="checkbox" id="m-sync-plan">' +
-                  '<span>Neues Gewicht auch im Trainingsplan (' + escapeHTML(wo.gymName) + ') übernehmen</span>' +
+                  '<span>Also save new weight to plan (' + escapeHTML(wo.gymName) + ')</span>' +
                 '</label>'
               : '') +
             '<div class="field">' +
-              '<label for="m-ex-comment">Kommentar / Notiz für heute</label>' +
-              '<textarea id="m-ex-comment" class="textarea" placeholder="z. B. Bank war besetzt, letzter Satz schwer…">' + escapeHTML(ex.comment || '') + '</textarea>' +
+              '<label for="m-ex-comment">Comment / note for today</label>' +
+              '<textarea id="m-ex-comment" class="textarea" placeholder="e.g. bench was taken, last set felt heavy…">' + escapeHTML(ex.comment || '') + '</textarea>' +
             '</div>' +
             '<div style="margin-bottom: var(--space-2);">' +
-              '<button type="button" class="btn btn-secondary btn-sm btn-block" id="m-swap-ex-btn">Übung spontan tauschen (nur heute)</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm btn-block" id="m-swap-ex-btn">Swap Exercise (Today Only)</button>' +
             '</div>' +
             historyHTML +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -2520,29 +2590,29 @@
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Übung tauschen (nur heute)</h3>' +
+            '<h3 class="modal-title">Swap Exercise (Today Only)</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Ersetzt <strong>' + escapeHTML(ex.name) + '</strong> nur für das heutige Training. Dein Trainingsplan bleibt unverändert.</p>' +
+          '<p class="muted-text" style="margin-top:0;">Replaces <strong>' + escapeHTML(ex.name) + '</strong> for today\'s workout only. Your workout plan stays unchanged.</p>' +
           '<form id="m-swap-form">' +
             '<div class="field">' +
-              '<label for="sw-name">Ersatz-Übung</label>' +
-              '<input id="sw-name" class="input" type="text" list="swap-ex-suggestions" placeholder="z. B. Kurzhantel-Bankdrücken" required>' +
+              '<label for="sw-name">Replacement Exercise</label>' +
+              '<input id="sw-name" class="input" type="text" list="swap-ex-suggestions" placeholder="e.g. Dumbbell Bench Press" required>' +
               datalistHTML +
             '</div>' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="sw-weight">Gewicht (kg)</label>' +
+                '<label for="sw-weight">Weight (kg)</label>' +
                 '<input id="sw-weight" class="input" type="number" min="0" step="0.25" value="' + escapeHTML(ex.weight) + '" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="sw-reps">Ziel-Wdh.</label>' +
+                '<label for="sw-reps">Target Reps</label>' +
                 '<input id="sw-reps" class="input" type="number" min="1" max="100" value="' + escapeHTML(ex.targetReps) + '" required>' +
               '</div>' +
             '</div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-back">Zurück</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Tauschen</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-back">Back</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Swap</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -2577,38 +2647,38 @@
       function openAddAdHocExerciseModal() {
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Spontane Übung (nur heute)</h3>' +
+            '<h3 class="modal-title">Spontaneous Exercise (Today Only)</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-adhoc-form">' +
             '<div class="field">' +
-              '<label for="ah-name">Übungsname</label>' +
-              '<input id="ah-name" class="input" type="text" placeholder="z. B. Facepulls" required>' +
+              '<label for="ah-name">Exercise Name</label>' +
+              '<input id="ah-name" class="input" type="text" placeholder="e.g. Face Pulls" required>' +
             '</div>' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="ah-sets">Sätze</label>' +
+                '<label for="ah-sets">Sets</label>' +
                 '<input id="ah-sets" class="input" type="number" min="1" max="15" value="3" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="ah-reps">Ziel-Wdh.</label>' +
+                '<label for="ah-reps">Target Reps</label>' +
                 '<input id="ah-reps" class="input" type="number" min="1" max="100" value="12" required>' +
               '</div>' +
             '</div>' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="ah-weight">Gewicht (kg)</label>' +
+                '<label for="ah-weight">Weight (kg)</label>' +
                 '<input id="ah-weight" class="input" type="number" min="0" step="0.5" value="0" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="ah-rest">Pause (Sek.)</label>' +
+                '<label for="ah-rest">Rest (sec)</label>' +
                 '<input id="ah-rest" class="input" type="number" min="15" step="15" value="' + escapeHTML(getDefaultRestSec()) + '" required>' +
               '</div>' +
             '</div>' +
-            '<p class="muted-text" style="margin-top:0;">Wird nur im heutigen Training geloggt und nicht dauerhaft im Trainingsplan gespeichert.</p>' +
+            '<p class="muted-text" style="margin-top:0;">Logged only for today\'s workout and not permanently added to your plan.</p>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Hinzufügen</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Add</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -2650,13 +2720,13 @@
       function confirmCancelWorkout() {
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Training abbrechen?</h3>' +
+            '<h3 class="modal-title">Cancel Workout?</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Das laufende Training wird verworfen und nicht im Trainingstagebuch gespeichert.</p>' +
+          '<p class="muted-text" style="margin-top:0;">The active workout will be discarded and will not be saved to your diary.</p>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-stay">Weiter trainieren</button>' +
-            '<button type="button" class="btn btn-danger btn-sm" id="m-discard">Ja, abbrechen</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-stay">Keep Training</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-discard">Yes, Cancel</button>' +
           '</div>',
           function (sheet) {
             sheet.querySelector('#m-close').addEventListener('click', closeModal);
@@ -2727,19 +2797,19 @@
         function renderProgSectionHTML() {
           if (progItems.length === 0) return '';
           return '<div class="divider"></div>' +
-            '<div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Progression für nächstes Mal (' + escapeHTML(wo.gymName) + ')</div>' +
+            '<div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted);">Progression for Next Time (' + escapeHTML(wo.gymName) + ')</div>' +
             '<div class="prog-list" id="prog-list-container">' +
               progItems.map(function (item, idx) {
                 return '<div class="prog-item" data-prog-idx="' + idx + '">' +
                   '<div class="prog-head">' +
                     '<span class="prog-ex-name">' + escapeHTML(item.ex.name) + '</span>' +
-                    (item.allTargetHit ? '<span class="prog-badge-ok">Ziel erreicht</span>' : '') +
+                    (item.allTargetHit ? '<span class="prog-badge-ok">Target Hit</span>' : '') +
                   '</div>' +
-                  '<div class="prog-meta">Heute: ' + escapeHTML(formatWeight(item.baseWeight)) + ' · ' + escapeHTML(item.repsSummary) + ' Wdh.</div>' +
+                  '<div class="prog-meta">Today: ' + escapeHTML(formatWeight(item.baseWeight)) + ' · ' + escapeHTML(item.repsSummary) + ' reps</div>' +
                   '<div class="prog-seg">' +
-                    '<button type="button" class="prog-seg-btn' + (item.mode === 'same' ? ' active' : '') + '" data-prog-mode="' + idx + ':same">Gleich</button>' +
-                    '<button type="button" class="prog-seg-btn' + (item.mode === 'weight' ? ' active' : '') + '" data-prog-mode="' + idx + ':weight">+ Gewicht</button>' +
-                    '<button type="button" class="prog-seg-btn' + (item.mode === 'reps' ? ' active' : '') + '" data-prog-mode="' + idx + ':reps">+ Wdh.</button>' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'same' ? ' active' : '') + '" data-prog-mode="' + idx + ':same">Same</button>' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'weight' ? ' active' : '') + '" data-prog-mode="' + idx + ':weight">+ Weight</button>' +
+                    '<button type="button" class="prog-seg-btn' + (item.mode === 'reps' ? ' active' : '') + '" data-prog-mode="' + idx + ':reps">+ Reps</button>' +
                   '</div>' +
                   '<div class="prog-step-wrap" data-prog-step-wrap="' + idx + '"></div>' +
                   '<div class="prog-preview" data-prog-preview="' + idx + '"></div>' +
@@ -2750,15 +2820,15 @@
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Workout beenden?</h3>' +
+            '<h3 class="modal-title">Finish Workout?</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<p class="muted-text" style="margin-top:0;"><strong>' + escapeHTML(wo.dayName) + ' (' + escapeHTML(wo.gymName) + ')</strong><br>' +
-          doneSets + ' von ' + totalSets + ' Sätzen abgehakt. Das Training wird im Tagebuch gespeichert.</p>' +
+          doneSets + ' of ' + totalSets + ' sets completed. Your workout will be saved to the diary.</p>' +
           renderProgSectionHTML() +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Zurück</button>' +
-            '<button type="button" class="btn btn-primary btn-sm" id="m-save">Speichern & Beenden</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Back</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="m-save">Save &amp; Finish</button>' +
           '</div>',
           function (sheet) {
             function refreshProgItemUI(idx) {
@@ -2779,26 +2849,26 @@
                 const nextW = Math.round((item.baseWeight + item.weightStep) * 100) / 100;
                 stepWrap.innerHTML =
                   '<div class="prog-step-row">' +
-                    '<span class="muted-text">Erhöhung (kg)</span>' +
+                    '<span class="muted-text">Increase (kg)</span>' +
                     '<input type="number" class="input" step="0.25" min="0.25" value="' + escapeHTML(item.weightStep) + '" data-prog-input="' + idx + '">' +
                   '</div>' +
                   '<div class="quick-step-row">' +
-                    '<button type="button" class="quick-step-btn' + (item.weightStep === 1.25 ? ' active' : '') + '" data-prog-quick="' + idx + ':1.25">+1,25 kg</button>' +
-                    '<button type="button" class="quick-step-btn' + (item.weightStep === 2.5 ? ' active' : '') + '" data-prog-quick="' + idx + ':2.5">+2,5 kg</button>' +
+                    '<button type="button" class="quick-step-btn' + (item.weightStep === 1.25 ? ' active' : '') + '" data-prog-quick="' + idx + ':1.25">+1.25 kg</button>' +
+                    '<button type="button" class="quick-step-btn' + (item.weightStep === 2.5 ? ' active' : '') + '" data-prog-quick="' + idx + ':2.5">+2.5 kg</button>' +
                     '<button type="button" class="quick-step-btn' + (item.weightStep === 5 ? ' active' : '') + '" data-prog-quick="' + idx + ':5">+5 kg</button>' +
                   '</div>';
-                previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
+                previewEl.textContent = 'Next time (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
               } else if (item.mode === 'reps') {
                 const nextR = item.baseReps + item.repsStep;
                 stepWrap.innerHTML =
                   '<div class="prog-step-row">' +
-                    '<span class="muted-text">Erhöhung (Wdh.)</span>' +
+                    '<span class="muted-text">Increase (reps)</span>' +
                     '<input type="number" class="input" step="1" min="1" value="' + escapeHTML(item.repsStep) + '" data-prog-input="' + idx + '">' +
                   '</div>';
-                previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
+                previewEl.textContent = 'Next time (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
               } else {
                 stepWrap.innerHTML = '';
-                previewEl.textContent = 'Bleibt in ' + wo.gymName + ': ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + item.baseReps;
+                previewEl.textContent = 'Stays in ' + wo.gymName + ': ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + item.baseReps;
               }
 
               const stepInput = stepWrap.querySelector('[data-prog-input="' + idx + '"]');
@@ -2809,7 +2879,7 @@
                     if (item.mode === 'weight') {
                       item.weightStep = val;
                       const nextW = Math.round((item.baseWeight + item.weightStep) * 100) / 100;
-                      previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
+                      previewEl.textContent = 'Next time (' + wo.gymName + '): ' + formatWeight(nextW) + ' · ' + item.baseSets + '×' + item.baseReps;
                       stepWrap.querySelectorAll('[data-prog-quick]').forEach(function (qb) {
                         const qv = parseFloat(qb.getAttribute('data-prog-quick').split(':')[1]);
                         qb.classList.toggle('active', qv === item.weightStep);
@@ -2817,7 +2887,7 @@
                     } else if (item.mode === 'reps') {
                       item.repsStep = Math.max(1, Math.round(val));
                       const nextR = item.baseReps + item.repsStep;
-                      previewEl.textContent = 'Nächstes Mal (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
+                      previewEl.textContent = 'Next time (' + wo.gymName + '): ' + formatWeight(item.baseWeight) + ' · ' + item.baseSets + '×' + nextR;
                     }
                   }
                 });
@@ -2887,15 +2957,15 @@
       }
 
       // =========================================================
-      // TAB 2: TRAININGSPLAN (GYMS, DAYS, EXERCISES, BACKUP)
+      // TAB: WORKOUT PLAN (GYMS, DAYS, EXERCISES)
       // =========================================================
       function renderPlanView() {
         const topBar = document.getElementById('top-bar-content');
         const main = document.getElementById('app-main');
 
         topBar.innerHTML =
-          '<h1 class="page-title">Trainingsplan</h1>' +
-          '<button type="button" id="add-day-top-btn" class="btn btn-secondary btn-sm">+ Trainingstag</button>';
+          '<h1 class="page-title">Workout Plan</h1>' +
+          '<button type="button" id="add-day-top-btn" class="btn btn-secondary btn-sm">+ Training Day</button>';
 
         document.getElementById('add-day-top-btn').addEventListener('click', openAddDayModal);
 
@@ -2909,35 +2979,35 @@
 
         let daysHTML = '';
         if (state.days.length === 0) {
-          daysHTML = '<div class="card"><div class="empty-box">Noch keine Trainingstage angelegt.</div></div>';
+          daysHTML = '<div class="card"><div class="empty-box">No training days created yet.</div></div>';
         } else if (currentGym) {
           daysHTML = state.days.map(function (day) {
             const list = (state.plans[currentGym.id] && state.plans[currentGym.id][day.id]) || [];
             let exItemsHTML = '';
             if (list.length === 0) {
-              exItemsHTML = '<div class="empty-box" style="padding:14px;">Keine Übungen in diesem Gym für „' + escapeHTML(day.name) + '“.</div>';
+              exItemsHTML = '<div class="empty-box" style="padding:14px;">No exercises in this gym for "' + escapeHTML(day.name) + '".</div>';
             } else {
               exItemsHTML = '<div class="plan-ex-list" data-day-list="' + escapeHTML(day.id) + '">' + list.map(function (ex, idx) {
                 const setsStr = ex.noteHint ? ex.noteHint : (ex.sets + '×' + ex.reps);
                 let progHint = '';
                 if (ex.progMode === 'weight') {
-                  progHint = ' · +' + (Number(ex.progStep) || 2.5).toLocaleString('de-DE') + ' kg';
+                  progHint = ' · +' + (Number(ex.progStep) || 2.5).toLocaleString('en-US') + ' kg';
                 } else if (ex.progMode === 'reps') {
-                  progHint = ' · +' + (Math.round(Number(ex.progStep)) || 1) + ' Wdh.';
+                  progHint = ' · +' + (Math.round(Number(ex.progStep)) || 1) + ' reps';
                 }
                 return '<div class="plan-ex-item" data-ex-id="' + escapeHTML(ex.id) + '" data-day-id="' + escapeHTML(day.id) + '">' +
                   '<div class="plan-ex-left">' +
-                    '<div class="drag-handle" aria-label="Reihenfolge verschieben" title="Ziehen zum Sortieren">' +
+                    '<div class="drag-handle" aria-label="Reorder exercise" title="Drag to reorder">' +
                       '<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>' +
                     '</div>' +
                     '<div class="plan-ex-info">' +
                       '<div class="plan-ex-name">' + escapeHTML(ex.name) + '</div>' +
-                      '<div class="plan-ex-sub">' + escapeHTML(setsStr) + ' · ' + escapeHTML(formatWeight(ex.weight)) + ' · Pause ' + escapeHTML(formatRest(ex.restSec)) + escapeHTML(progHint) + '</div>' +
+                      '<div class="plan-ex-sub">' + escapeHTML(setsStr) + ' · ' + escapeHTML(formatWeight(ex.weight)) + ' · Rest ' + escapeHTML(formatRest(ex.restSec)) + escapeHTML(progHint) + '</div>' +
                     '</div>' +
                   '</div>' +
                   '<div class="icon-actions">' +
-                    '<button type="button" class="icon-btn" title="Bearbeiten" data-edit-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&#9998;</button>' +
-                    '<button type="button" class="icon-btn danger" title="Löschen" data-del-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&times;</button>' +
+                    '<button type="button" class="icon-btn" title="Edit" data-edit-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&#9998;</button>' +
+                    '<button type="button" class="icon-btn danger" title="Delete" data-del-plan-ex="' + escapeHTML(day.id) + ':' + idx + '">&times;</button>' +
                   '</div>' +
                 '</div>';
               }).join('') + '</div>';
@@ -2947,12 +3017,12 @@
               '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom: var(--space-3);">' +
                 '<h3 class="card-title">' + escapeHTML(day.name) + '</h3>' +
                 '<div style="display:flex; gap:6px;">' +
-                  '<button type="button" class="btn btn-ghost btn-sm" data-rename-day="' + escapeHTML(day.id) + '">Umbenennen</button>' +
-                  (state.days.length > 1 ? '<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger-ink);" data-del-day="' + escapeHTML(day.id) + '">Löschen</button>' : '') +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-rename-day="' + escapeHTML(day.id) + '">Rename</button>' +
+                  (state.days.length > 1 ? '<button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger-ink);" data-del-day="' + escapeHTML(day.id) + '">Delete</button>' : '') +
                 '</div>' +
               '</div>' +
               exItemsHTML +
-              '<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top: var(--space-3);" data-add-plan-ex="' + escapeHTML(day.id) + '">+ Übung hinzufügen</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm btn-block" style="margin-top: var(--space-3);" data-add-plan-ex="' + escapeHTML(day.id) + '">+ Add Exercise</button>' +
             '</section>';
           }).join('');
         }
@@ -2960,9 +3030,9 @@
         main.innerHTML =
           '<section class="card">' +
             '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: var(--space-3);">' +
-              '<h2 class="section-heading" style="margin:0;">Gym-Version</h2>' +
+              '<h2 class="section-heading" style="margin:0;">Gym Version</h2>' +
               (currentGym && state.gyms.length > 1
-                ? '<button type="button" id="del-gym-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); padding:4px 8px;">Gym löschen</button>'
+                ? '<button type="button" id="del-gym-btn" class="btn btn-ghost btn-sm" style="color:var(--danger-ink); padding:4px 8px;">Delete Gym</button>'
                 : '') +
             '</div>' +
             '<div class="pill-group">' + gymPills + '</div>' +
@@ -3087,28 +3157,28 @@
       }
 
       function openAddGymModal() {
-        const gymOptions = '<option value="">Leer starten</option>' +
+        const gymOptions = '<option value="">Start empty</option>' +
           state.gyms.map(function (g) {
-            return '<option value="' + escapeHTML(g.id) + '" selected>Plan kopieren von „' + escapeHTML(g.name) + '“</option>';
+            return '<option value="' + escapeHTML(g.id) + '" selected>Copy plan from "' + escapeHTML(g.name) + '"</option>';
           }).join('');
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Neues Gym anlegen</h3>' +
+            '<h3 class="modal-title">Add New Gym</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-gym-form">' +
             '<div class="field">' +
-              '<label for="g-name">Name des Gyms</label>' +
-              '<input id="g-name" class="input" type="text" placeholder="z. B. McFit, Homegym" required>' +
+              '<label for="g-name">Gym Name</label>' +
+              '<input id="g-name" class="input" type="text" placeholder="e.g. Gold\'s Gym, Home Gym" required>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="g-copy">Vorlage übernehmen</label>' +
+              '<label for="g-copy">Template</label>' +
               '<select id="g-copy" class="select">' + gymOptions + '</select>' +
             '</div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Anlegen</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Create</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -3147,13 +3217,13 @@
         if (!gym || state.gyms.length <= 1) return;
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Gym „' + escapeHTML(gym.name) + '“ löschen?</h3>' +
+            '<h3 class="modal-title">Delete Gym "' + escapeHTML(gym.name) + '"?</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Alle Übungsversionen für dieses Gym werden aus dem Trainingsplan entfernt. Vergangene Einträge im Tagebuch bleiben erhalten.</p>' +
+          '<p class="muted-text" style="margin-top:0;">All exercise versions for this gym will be removed from the plan. Past entries in your diary remain intact.</p>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Delete</button>' +
           '</div>',
           function (sheet) {
             sheet.querySelector('#m-close').addEventListener('click', closeModal);
@@ -3173,17 +3243,17 @@
       function openAddDayModal() {
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Neuer Trainingstag</h3>' +
+            '<h3 class="modal-title">New Training Day</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-day-form">' +
             '<div class="field">' +
-              '<label for="d-name">Name des Trainingstags</label>' +
-              '<input id="d-name" class="input" type="text" placeholder="z. B. Oberkörper, Ganzkörper" required>' +
+              '<label for="d-name">Training Day Name</label>' +
+              '<input id="d-name" class="input" type="text" placeholder="e.g. Upper Body, Full Body" required>' +
             '</div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Hinzufügen</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Add</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -3212,17 +3282,17 @@
         if (!day) return;
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Trainingstag umbenennen</h3>' +
+            '<h3 class="modal-title">Rename Training Day</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-rday-form">' +
             '<div class="field">' +
-              '<label for="rd-name">Neuer Name</label>' +
+              '<label for="rd-name">New Name</label>' +
               '<input id="rd-name" class="input" type="text" value="' + escapeHTML(day.name) + '" required>' +
             '</div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -3246,13 +3316,13 @@
         if (!day || state.days.length <= 1) return;
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">„' + escapeHTML(day.name) + '“ löschen?</h3>' +
+            '<h3 class="modal-title">Delete "' + escapeHTML(day.name) + '"?</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Der Trainingstag wird aus allen Gym-Versionen entfernt. Einträge im Tagebuch bleiben erhalten.</p>' +
+          '<p class="muted-text" style="margin-top:0;">This training day will be removed from all gym versions. Past diary entries remain intact.</p>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Delete</button>' +
           '</div>',
           function (sheet) {
             sheet.querySelector('#m-close').addEventListener('click', closeModal);
@@ -3277,37 +3347,37 @@
         const isEdit = exIndex !== null && list[exIndex];
         const ex = isEdit ? list[exIndex] : { name: '', sets: 3, reps: 10, weight: 0, restSec: getDefaultRestSec(), progMode: 'same', progStep: 2.5 };
         const gymObj = state.gyms.find(function (g) { return g.id === gymId; });
-        const gymLabel = gymObj ? gymObj.name : 'dieses Gym';
+        const gymLabel = gymObj ? gymObj.name : 'this gym';
         const curProgMode = (ex.progMode === 'weight' || ex.progMode === 'reps') ? ex.progMode : 'same';
         const curProgStep = Number(ex.progStep) > 0 ? Number(ex.progStep) : (curProgMode === 'reps' ? 1 : 2.5);
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">' + (isEdit ? 'Übung bearbeiten' : 'Übung hinzufügen') + '</h3>' +
+            '<h3 class="modal-title">' + (isEdit ? 'Edit Exercise' : 'Add Exercise') + '</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-pex-form">' +
             '<div class="field">' +
-              '<label for="pex-name">Übungsname</label>' +
-              '<input id="pex-name" class="input" type="text" value="' + escapeHTML(ex.name) + '" placeholder="z. B. Bankdrücken" required>' +
+              '<label for="pex-name">Exercise Name</label>' +
+              '<input id="pex-name" class="input" type="text" value="' + escapeHTML(ex.name) + '" placeholder="e.g. Bench Press" required>' +
             '</div>' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="pex-sets">Sätze</label>' +
+                '<label for="pex-sets">Sets</label>' +
                 '<input id="pex-sets" class="input" type="number" min="1" max="15" value="' + escapeHTML(ex.sets) + '" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="pex-reps">Wiederholungen</label>' +
+                '<label for="pex-reps">Reps</label>' +
                 '<input id="pex-reps" class="input" type="number" min="1" max="100" value="' + escapeHTML(ex.reps) + '" required>' +
               '</div>' +
             '</div>' +
             '<div class="input-row">' +
               '<div class="field">' +
-                '<label for="pex-weight">Gewicht (kg)</label>' +
+                '<label for="pex-weight">Weight (kg)</label>' +
                 '<input id="pex-weight" class="input" type="number" min="0" step="0.5" value="' + escapeHTML(ex.weight) + '" required>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="pex-rest">Pausenzeit (Sek.)</label>' +
+                '<label for="pex-rest">Rest Time (sec)</label>' +
                 '<input id="pex-rest" class="input" type="number" min="15" step="15" value="' + escapeHTML(ex.restSec) + '" required>' +
               '</div>' +
             '</div>' +
@@ -3315,19 +3385,19 @@
               '<div class="field">' +
                 '<label for="pex-prog-mode">Progression (' + escapeHTML(gymLabel) + ')</label>' +
                 '<select id="pex-prog-mode" class="select">' +
-                  '<option value="same"' + (curProgMode === 'same' ? ' selected' : '') + '>Gleich bleiben</option>' +
-                  '<option value="weight"' + (curProgMode === 'weight' ? ' selected' : '') + '>+ Gewicht</option>' +
-                  '<option value="reps"' + (curProgMode === 'reps' ? ' selected' : '') + '>+ Ziel-Wdh.</option>' +
+                  '<option value="same"' + (curProgMode === 'same' ? ' selected' : '') + '>Stay same</option>' +
+                  '<option value="weight"' + (curProgMode === 'weight' ? ' selected' : '') + '>+ Weight</option>' +
+                  '<option value="reps"' + (curProgMode === 'reps' ? ' selected' : '') + '>+ Target Reps</option>' +
                 '</select>' +
               '</div>' +
               '<div class="field" id="pex-prog-step-field" style="' + (curProgMode === 'same' ? 'display:none;' : '') + '">' +
-                '<label for="pex-prog-step" id="pex-prog-step-label">' + (curProgMode === 'reps' ? 'Schritt (Wdh.)' : 'Schritt (kg)') + '</label>' +
-                '<input id="pex-prog-step" class="input" type="number" min="' + (curProgMode === 'reps' ? '1' : '0.5') + '" step="' + (curProgMode === 'reps' ? '1' : '0.5') + '" value="' + escapeHTML(curProgStep) + '">' +
+                '<label for="pex-prog-step" id="pex-prog-step-label">' + (curProgMode === 'reps' ? 'Step (reps)' : 'Step (kg)') + '</label>' +
+                '<input id="pex-prog-step" class="input" type="number" min="' + (curProgMode === 'reps' ? '1' : '0.25') + '" step="' + (curProgMode === 'reps' ? '1' : '0.25') + '" value="' + escapeHTML(curProgStep) + '">' +
               '</div>' +
             '</div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -3345,13 +3415,13 @@
                 stepField.style.display = 'none';
               } else if (m === 'weight') {
                 stepField.style.display = '';
-                stepLabel.textContent = 'Schritt (kg)';
-                stepInput.step = '0.5';
-                stepInput.min = '0.5';
+                stepLabel.textContent = 'Step (kg)';
+                stepInput.step = '0.25';
+                stepInput.min = '0.25';
                 if (!stepInput.value || Number(stepInput.value) <= 0) stepInput.value = '2.5';
               } else {
                 stepField.style.display = '';
-                stepLabel.textContent = 'Schritt (Wdh.)';
+                stepLabel.textContent = 'Step (reps)';
                 stepInput.step = '1';
                 stepInput.min = '1';
                 stepInput.value = String(Math.max(1, Math.round(Number(stepInput.value) || 1)));
@@ -3397,17 +3467,17 @@
       // Backup Export & Import
       function openExportBackupModal() {
         const jsonStr = JSON.stringify(state, null, 2);
-        const fileName = 'trainingsplan-backup-' + toLocalDateISO(new Date()) + '.json';
+        const fileName = 'workout-plan-backup-' + toLocalDateISO(new Date()) + '.json';
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Backup exportieren</h3>' +
+            '<h3 class="modal-title">Export Backup</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Speichere deine Daten als JSON-Datei auf deinem iPhone (z. B. in iCloud Drive) oder kopiere den Text.</p>' +
+          '<p class="muted-text" style="margin-top:0;">Save your data as a JSON file on your iPhone (e.g., in iCloud Drive) or copy the text.</p>' +
           '<div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">' +
-            '<button type="button" id="m-dl-json" class="btn btn-primary btn-sm">Als Datei herunterladen</button>' +
-            '<button type="button" id="m-copy-json" class="btn btn-secondary btn-sm">JSON kopieren</button>' +
+            '<button type="button" id="m-dl-json" class="btn btn-primary btn-sm">Download File</button>' +
+            '<button type="button" id="m-copy-json" class="btn btn-secondary btn-sm">Copy JSON</button>' +
           '</div>' +
           '<textarea id="m-export-text" class="textarea" readonly style="font-family:monospace; font-size:12px; min-height:140px;">' + escapeHTML(jsonStr) + '</textarea>' +
           '<div id="m-export-msg" class="status-msg"></div>',
@@ -3424,9 +3494,9 @@
                 a.click();
                 document.body.removeChild(a);
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-                sheet.querySelector('#m-export-msg').textContent = 'Download gestartet (' + fileName + ').';
+                sheet.querySelector('#m-export-msg').textContent = 'Download started (' + fileName + ').';
               } catch (e) {
-                sheet.querySelector('#m-export-msg').textContent = 'Datei-Download ist in dieser Vorschau eingeschränkt – nutze „JSON kopieren“ oder öffne die App direkt auf dem iPhone.';
+                sheet.querySelector('#m-export-msg').textContent = 'File download is restricted in this preview – use "Copy JSON" or open the app directly on your iPhone.';
               }
             });
             sheet.querySelector('#m-copy-json').addEventListener('click', function () {
@@ -3434,12 +3504,12 @@
               ta.select();
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(jsonStr).then(function () {
-                  sheet.querySelector('#m-export-msg').textContent = 'Backup in die Zwischenablage kopiert.';
+                  sheet.querySelector('#m-export-msg').textContent = 'Backup copied to clipboard.';
                 }).catch(function () {
-                  sheet.querySelector('#m-export-msg').textContent = 'Text markiert – bitte manuell kopieren.';
+                  sheet.querySelector('#m-export-msg').textContent = 'Text selected – please copy manually.';
                 });
               } else {
-                sheet.querySelector('#m-export-msg').textContent = 'Text markiert – bitte manuell kopieren.';
+                sheet.querySelector('#m-export-msg').textContent = 'Text selected – please copy manually.';
               }
             });
           }
@@ -3449,22 +3519,22 @@
       function openImportBackupModal() {
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Backup importieren</h3>' +
+            '<h3 class="modal-title">Import Backup</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Wähle eine gespeicherte <code>.json</code>-Datei aus oder füge den JSON-Text direkt ein. Bestehende Daten werden dabei ersetzt.</p>' +
+          '<p class="muted-text" style="margin-top:0;">Choose a saved <code>.json</code> file or paste the JSON text directly. Existing data will be replaced.</p>' +
           '<div class="field">' +
-            '<label for="m-import-file">JSON-Datei wählen</label>' +
+            '<label for="m-import-file">Choose JSON file</label>' +
             '<input id="m-import-file" class="input" type="file" accept=".json,application/json">' +
           '</div>' +
           '<div class="field">' +
-            '<label for="m-import-text">Oder JSON-Text einfügen</label>' +
+            '<label for="m-import-text">Or paste JSON text</label>' +
             '<textarea id="m-import-text" class="textarea" placeholder="{ ... }" style="font-family:monospace; font-size:12px;"></textarea>' +
           '</div>' +
           '<div id="m-import-err" class="error-msg"></div>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-            '<button type="button" class="btn btn-primary btn-sm" id="m-do-import">Wiederherstellen</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="m-do-import">Restore</button>' +
           '</div>',
           function (sheet) {
             sheet.querySelector('#m-close').addEventListener('click', closeModal);
@@ -3484,13 +3554,13 @@
               const raw = sheet.querySelector('#m-import-text').value.trim();
               const errEl = sheet.querySelector('#m-import-err');
               if (!raw) {
-                errEl.textContent = 'Bitte wähle eine Datei aus oder füge JSON-Text ein.';
+                errEl.textContent = 'Please select a file or paste JSON text.';
                 return;
               }
               try {
                 const parsed = JSON.parse(raw);
                 if (!parsed || !Array.isArray(parsed.gyms) || !Array.isArray(parsed.days) || !parsed.plans) {
-                  throw new Error('Ungültiges Format');
+                  throw new Error('Invalid format');
                 }
                 state = parsed;
                 if (!Array.isArray(state.history)) state.history = [];
@@ -3499,7 +3569,7 @@
                 closeModal();
                 render();
               } catch (err) {
-                errEl.textContent = 'Die Datei konnte nicht gelesen werden. Bitte prüfe, ob es ein gültiges Trainingsplan-Backup ist.';
+                errEl.textContent = 'Could not read the file. Please check that it is a valid workout backup.';
               }
             });
           }
@@ -3507,17 +3577,17 @@
       }
 
       // =========================================================
-      // TAB 3: TRAININGSTAGEBUCH (CALENDAR & LOGS)
+      // TAB: WORKOUT DIARY (CALENDAR & LOGS)
       // =========================================================
       function renderDiaryView() {
         const topBar = document.getElementById('top-bar-content');
         const main = document.getElementById('app-main');
 
         topBar.innerHTML =
-          '<h1 class="page-title">Trainingstagebuch</h1>' +
+          '<h1 class="page-title">Workout Diary</h1>' +
           '<div style="display:flex; gap:6px; align-items:center;">' +
-            '<button type="button" id="cal-add-past-btn" class="btn btn-primary btn-sm">+ Nachtragen</button>' +
-            '<button type="button" id="cal-today-btn" class="btn btn-secondary btn-sm">Heute</button>' +
+            '<button type="button" id="cal-add-past-btn" class="btn btn-primary btn-sm">+ Log Past</button>' +
+            '<button type="button" id="cal-today-btn" class="btn btn-secondary btn-sm">Today</button>' +
           '</div>';
 
         document.getElementById('cal-add-past-btn').addEventListener('click', function () {
@@ -3533,7 +3603,7 @@
 
         const year = diaryMonthDate.getFullYear();
         const month = diaryMonthDate.getMonth();
-        const monthLabel = diaryMonthDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        const monthLabel = diaryMonthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
         const todayISO = toLocalDateISO(new Date());
 
         // Map dates that have workouts
@@ -3547,7 +3617,7 @@
         const startOffset = (firstDay.getDay() + 6) % 7;
         const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-        const weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+        const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         let calCells = weekdays.map(function (w) {
           return '<div class="cal-weekday">' + w + '</div>';
         }).join('');
@@ -3579,13 +3649,13 @@
         let entriesHTML = '';
         if (dayEntries.length === 0) {
           entriesHTML = '<div class="card"><div class="empty-box">' +
-            'Am <strong>' + escapeHTML(formatDateDE(selectedDiaryDateISO)) + '</strong> wurde kein Training eingetragen.' +
-            '<div style="margin-top:12px;"><button type="button" id="empty-add-past-btn" class="btn btn-secondary btn-sm">+ Training für diesen Tag nachtragen</button></div>' +
+            'No workout logged on <strong>' + escapeHTML(formatDateEN(selectedDiaryDateISO)) + '</strong>.' +
+            '<div style="margin-top:12px;"><button type="button" id="empty-add-past-btn" class="btn btn-secondary btn-sm">+ Log Workout for This Day</button></div>' +
           '</div></div>';
         } else {
           entriesHTML = dayEntries.map(function (entry) {
-            const durMin = entry.startedAt && entry.finishedAt
-              ? Math.max(1, Math.round((entry.finishedAt - entry.startedAt) / 60000)) + ' Min.'
+            const durMin = entry.startedAt && entry.finishedAt && entry.finishedAt > entry.startedAt
+              ? Math.max(1, Math.round((entry.finishedAt - entry.startedAt) / 60000)) + ' min'
               : '';
 
             const exBlocks = (entry.exercises || []).map(function (ex) {
@@ -3593,7 +3663,7 @@
                 const w = s.weight != null ? s.weight : ex.weight;
                 const wPart = (s.weight != null && s.weight !== ex.weight) ? ' @ ' + formatWeight(w) : '';
                 if (s.done) {
-                  return '<span class="log-chip done">S' + (idx + 1) + ': ' + escapeHTML(s.reps) + ' Wdh.' + escapeHTML(wPart) + '</span>';
+                  return '<span class="log-chip done">S' + (idx + 1) + ': ' + escapeHTML(s.reps) + ' reps' + escapeHTML(wPart) + '</span>';
                 }
                 return '<span class="log-chip">S' + (idx + 1) + ': –</span>';
               }).join('');
@@ -3604,7 +3674,7 @@
                   '<span class="muted-text" style="font-variant-numeric: tabular-nums;">' + escapeHTML(formatWeight(ex.weight)) + '</span>' +
                 '</div>' +
                 '<div class="log-sets-chips">' + chips + '</div>' +
-                (ex.comment ? '<div class="muted-text" style="margin-top:6px; color:var(--comment-ink);">Notiz: ' + escapeHTML(ex.comment) + '</div>' : '') +
+                (ex.comment ? '<div class="muted-text" style="margin-top:6px; color:var(--comment-ink);">Note: ' + escapeHTML(ex.comment) + '</div>' : '') +
               '</div>';
             }).join('');
 
@@ -3612,15 +3682,15 @@
               '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom: var(--space-3);">' +
                 '<div>' +
                   '<h3 class="card-title">' + escapeHTML(entry.dayName) + '</h3>' +
-                  '<div class="muted-text">' + escapeHTML(formatDateDE(entry.dateISO)) + ' · ' + escapeHTML(entry.gymName) + (durMin ? ' · ' + durMin : '') + '</div>' +
+                  '<div class="muted-text">' + escapeHTML(formatDateEN(entry.dateISO)) + ' · ' + escapeHTML(entry.gymName) + (durMin ? ' · ' + durMin : '') + '</div>' +
                 '</div>' +
                 '<div style="display:flex; gap:6px;">' +
-                  '<button type="button" class="btn btn-secondary btn-sm" data-edit-log="' + escapeHTML(entry.id) + '">Bearbeiten</button>' +
-                  '<button type="button" class="btn btn-danger btn-sm" data-del-log="' + escapeHTML(entry.id) + '">Löschen</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-edit-log="' + escapeHTML(entry.id) + '">Edit</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-del-log="' + escapeHTML(entry.id) + '">Delete</button>' +
                 '</div>' +
               '</div>' +
               (entry.sessionNote && entry.sessionNote.trim()
-                ? '<div class="session-note-box"><strong>Trainingsnotiz:</strong> ' + escapeHTML(entry.sessionNote.trim()) + '</div>'
+                ? '<div class="session-note-box"><strong>Workout Note:</strong> ' + escapeHTML(entry.sessionNote.trim()) + '</div>'
                 : '') +
               exBlocks +
             '</article>';
@@ -3630,9 +3700,9 @@
         main.innerHTML =
           '<section class="card">' +
             '<div class="cal-header">' +
-              '<button type="button" id="cal-prev" class="btn btn-secondary btn-sm" aria-label="Vorheriger Monat">&lsaquo;</button>' +
+              '<button type="button" id="cal-prev" class="btn btn-secondary btn-sm" aria-label="Previous month">&lsaquo;</button>' +
               '<div class="cal-month-title">' + escapeHTML(monthLabel) + '</div>' +
-              '<button type="button" id="cal-next" class="btn btn-secondary btn-sm" aria-label="Nächster Monat">&rsaquo;</button>' +
+              '<button type="button" id="cal-next" class="btn btn-secondary btn-sm" aria-label="Next month">&rsaquo;</button>' +
             '</div>' +
             '<div class="cal-grid">' + calCells + '</div>' +
           '</section>' +
@@ -3679,10 +3749,10 @@
         if (!state.gyms.length || !state.days.length) {
           openModal(
             '<div class="modal-header">' +
-              '<h3 class="modal-title">Training nachtragen</h3>' +
+              '<h3 class="modal-title">Log Past Workout</h3>' +
               '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
             '</div>' +
-            '<p class="muted-text" style="margin-top:0;">Lege zuerst im Tab <strong>Plan</strong> mindestens ein Gym und einen Trainingstag an.</p>' +
+            '<p class="muted-text" style="margin-top:0;">First create at least one gym and one training day in the <strong>Plan</strong> tab.</p>' +
             '<div class="modal-actions">' +
               '<button type="button" class="btn btn-primary btn-sm" id="m-ok">OK</button>' +
             '</div>',
@@ -3731,12 +3801,12 @@
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Training nachtragen</h3>' +
+            '<h3 class="modal-title">Log Past Workout</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-past-form">' +
             '<div class="field">' +
-              '<label for="pw-date">Datum</label>' +
+              '<label for="pw-date">Date</label>' +
               '<input id="pw-date" class="input" type="date" value="' + escapeHTML(initialDate) + '" required>' +
             '</div>' +
             '<div class="input-row">' +
@@ -3745,21 +3815,21 @@
                 '<select id="pw-gym" class="select">' + gymOptions + '</select>' +
               '</div>' +
               '<div class="field">' +
-                '<label for="pw-day">Trainingstag</label>' +
+                '<label for="pw-day">Training Day</label>' +
                 '<select id="pw-day" class="select">' + dayOptions + '</select>' +
               '</div>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="pw-session-note">Allgemeine Trainingsnotiz (optional)</label>' +
-              '<textarea id="pw-session-note" class="textarea" style="min-height:60px;" placeholder="z. B. wenig Schlaf, gutes Energielevel…"></textarea>' +
+              '<label for="pw-session-note">Workout Note (optional)</label>' +
+              '<textarea id="pw-session-note" class="textarea" style="min-height:60px;" placeholder="e.g. little sleep, great energy level…"></textarea>' +
             '</div>' +
             '<div class="divider"></div>' +
             '<div id="pw-ex-container"></div>' +
-            '<button type="button" id="pw-add-ex" class="btn btn-secondary btn-sm btn-block" style="margin-bottom: var(--space-3);">+ Weitere Übung ergänzen</button>' +
+            '<button type="button" id="pw-add-ex" class="btn btn-secondary btn-sm btn-block" style="margin-bottom: var(--space-3);">+ Add Exercise</button>' +
             '<div id="pw-err" class="error-msg"></div>' +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -3783,28 +3853,28 @@
 
             function renderDraftList() {
               if (draftExercises.length === 0) {
-                container.innerHTML = '<div class="empty-box" style="margin-bottom:12px; padding:14px;">Keine Übungen in dieser Auswahl. Ergänze unten eine Übung.</div>';
+                container.innerHTML = '<div class="empty-box" style="margin-bottom:12px; padding:14px;">No exercises in this selection. Add an exercise below.</div>';
                 return;
               }
               container.innerHTML = draftExercises.map(function (ex, idx) {
                 return '<div class="past-ex-row">' +
                   '<div class="past-ex-head">' +
-                    '<input class="input" type="text" data-pw-name="' + idx + '" value="' + escapeHTML(ex.name) + '" placeholder="Übungsname" style="padding:7px 10px; font-weight:600;" required>' +
-                    '<button type="button" class="icon-btn danger" data-pw-del="' + idx + '" title="Übung entfernen">&times;</button>' +
+                    '<input class="input" type="text" data-pw-name="' + idx + '" value="' + escapeHTML(ex.name) + '" placeholder="Exercise name" style="padding:7px 10px; font-weight:600;" required>' +
+                    '<button type="button" class="icon-btn danger" data-pw-del="' + idx + '" title="Remove exercise">&times;</button>' +
                   '</div>' +
                   '<div class="input-row">' +
                     '<div class="field" style="margin-bottom:8px;">' +
-                      '<label>Gewicht (kg)</label>' +
+                      '<label>Weight (kg)</label>' +
                       '<input class="input" type="number" step="0.5" min="0" data-pw-w="' + idx + '" value="' + escapeHTML(ex.weight) + '">' +
                     '</div>' +
                     '<div class="field" style="margin-bottom:8px;">' +
-                      '<label>Wdh. je Satz (Komma)</label>' +
-                      '<input class="input" type="text" data-pw-r="' + idx + '" value="' + escapeHTML(ex.repsText) + '" placeholder="z. B. 8, 8, 8">' +
+                      '<label>Reps per set (comma)</label>' +
+                      '<input class="input" type="text" data-pw-r="' + idx + '" value="' + escapeHTML(ex.repsText) + '" placeholder="e.g. 8, 8, 8">' +
                     '</div>' +
                   '</div>' +
                   '<div class="field" style="margin-bottom:0;">' +
-                    '<label>Kommentar</label>' +
-                    '<input class="input" type="text" data-pw-c="' + idx + '" value="' + escapeHTML(ex.comment) + '" placeholder="Optionaler Kommentar">' +
+                    '<label>Comment</label>' +
+                    '<input class="input" type="text" data-pw-c="' + idx + '" value="' + escapeHTML(ex.comment) + '" placeholder="Optional comment">' +
                   '</div>' +
                 '</div>';
               }).join('');
@@ -3853,7 +3923,7 @@
               syncDraftFromInputs();
               const dateISO = sheet.querySelector('#pw-date').value;
               if (!dateISO) {
-                errEl.textContent = 'Bitte wähle ein Datum aus.';
+                errEl.textContent = 'Please select a date.';
                 return;
               }
               const validExercises = draftExercises
@@ -3880,7 +3950,7 @@
                 });
 
               if (validExercises.length === 0) {
-                errEl.textContent = 'Bitte trage mindestens eine Übung ein.';
+                errEl.textContent = 'Please add at least one exercise.';
                 return;
               }
 
@@ -3920,13 +3990,13 @@
         if (!entry) return;
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Eintrag löschen?</h3>' +
+            '<h3 class="modal-title">Delete Entry?</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
-          '<p class="muted-text" style="margin-top:0;">Möchtest du <strong>' + escapeHTML(entry.dayName) + '</strong> vom ' + escapeHTML(formatDateDE(entry.dateISO)) + ' dauerhaft aus dem Tagebuch entfernen?</p>' +
+          '<p class="muted-text" style="margin-top:0;">Do you want to permanently remove <strong>' + escapeHTML(entry.dayName) + '</strong> on ' + escapeHTML(formatDateEN(entry.dateISO)) + ' from your diary?</p>' +
           '<div class="modal-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Löschen</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="m-del">Delete</button>' +
           '</div>',
           function (sheet) {
             sheet.querySelector('#m-close').addEventListener('click', closeModal);
@@ -3951,39 +4021,39 @@
             '<div style="font-weight:600; margin-bottom:8px;">' + escapeHTML(ex.name) + '</div>' +
             '<div class="input-row">' +
               '<div class="field" style="margin-bottom:8px;">' +
-                '<label>Gewicht (kg)</label>' +
+                '<label>Weight (kg)</label>' +
                 '<input class="input" type="number" step="0.5" min="0" data-edit-w="' + exIdx + '" value="' + escapeHTML(ex.weight) + '">' +
               '</div>' +
               '<div class="field" style="margin-bottom:8px;">' +
-                '<label>Wdh. je Satz (Komma)</label>' +
+                '<label>Reps per set (comma)</label>' +
                 '<input class="input" type="text" data-edit-r="' + exIdx + '" value="' + escapeHTML(repsStr) + '">' +
               '</div>' +
             '</div>' +
             '<div class="field" style="margin-bottom:0;">' +
-              '<label>Kommentar</label>' +
-              '<input class="input" type="text" data-edit-c="' + exIdx + '" value="' + escapeHTML(ex.comment || '') + '" placeholder="Optionaler Kommentar">' +
+              '<label>Comment</label>' +
+              '<input class="input" type="text" data-edit-c="' + exIdx + '" value="' + escapeHTML(ex.comment || '') + '" placeholder="Optional comment">' +
             '</div>' +
           '</div>';
         }).join('');
 
         openModal(
           '<div class="modal-header">' +
-            '<h3 class="modal-title">Eintrag bearbeiten</h3>' +
+            '<h3 class="modal-title">Edit Entry</h3>' +
             '<button type="button" class="btn btn-ghost btn-sm" id="m-close">&times;</button>' +
           '</div>' +
           '<form id="m-edit-log-form">' +
             '<div class="field">' +
-              '<label for="el-date">Datum</label>' +
+              '<label for="el-date">Date</label>' +
               '<input id="el-date" class="input" type="date" value="' + escapeHTML(entry.dateISO) + '" required>' +
             '</div>' +
             '<div class="field">' +
-              '<label for="el-session-note">Allgemeine Trainingsnotiz</label>' +
-              '<textarea id="el-session-note" class="textarea" style="min-height:60px;" placeholder="Optionaler Kommentar zur gesamten Einheit…">' + escapeHTML(entry.sessionNote || '') + '</textarea>' +
+              '<label for="el-session-note">Workout Note</label>' +
+              '<textarea id="el-session-note" class="textarea" style="min-height:60px;" placeholder="Optional note for the entire session…">' + escapeHTML(entry.sessionNote || '') + '</textarea>' +
             '</div>' +
             exFields +
             '<div class="modal-actions">' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Abbrechen</button>' +
-              '<button type="submit" class="btn btn-primary btn-sm">Speichern</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="m-cancel">Cancel</button>' +
+              '<button type="submit" class="btn btn-primary btn-sm">Save</button>' +
             '</div>' +
           '</form>',
           function (sheet) {
@@ -4026,7 +4096,7 @@
       }
 
       // =========================================================
-      // TAB 4: EINSTELLUNGEN (THEME, TIMER, WAKE LOCK & BACKUP)
+      // TAB: SETTINGS (THEME, TIMER, WAKE LOCK & BACKUP)
       // =========================================================
       function renderSettingsView() {
         ensureSettings();
@@ -4037,22 +4107,22 @@
         const keepAwake = state.settings.keepAwake;
         const timerSound = state.settings.timerSound;
 
-        topBar.innerHTML = '<h1 class="page-title">Einstellungen</h1>';
+        topBar.innerHTML = '<h1 class="page-title">Settings</h1>';
 
         main.innerHTML =
           '<section class="card">' +
-            '<h2 class="section-heading">Erscheinungsbild</h2>' +
-            '<div class="segmented-control" role="radiogroup" aria-label="Erscheinungsbild wählen">' +
-              '<button type="button" class="seg-btn' + (currentTheme === 'dark' ? ' active' : '') + '" data-set-theme="dark">Dunkel</button>' +
-              '<button type="button" class="seg-btn' + (currentTheme === 'light' ? ' active' : '') + '" data-set-theme="light">Hell</button>' +
+            '<h2 class="section-heading">Appearance</h2>' +
+            '<div class="segmented-control" role="radiogroup" aria-label="Choose appearance">' +
+              '<button type="button" class="seg-btn' + (currentTheme === 'dark' ? ' active' : '') + '" data-set-theme="dark">Dark</button>' +
+              '<button type="button" class="seg-btn' + (currentTheme === 'light' ? ' active' : '') + '" data-set-theme="light">Light</button>' +
             '</div>' +
           '</section>' +
           '<section class="card">' +
-            '<h2 class="section-heading">Training &amp; Timer</h2>' +
+            '<h2 class="section-heading">Workout &amp; Timer</h2>' +
             '<div style="margin-bottom: var(--space-4);">' +
-              '<div class="setting-label" style="margin-bottom:4px;">Standard-Pausenzeit</div>' +
-              '<div class="setting-desc" style="margin-bottom:10px;">Vorgabe für neu angelegte und spontane Übungen</div>' +
-              '<div class="segmented-control cols-3" role="radiogroup" aria-label="Standard-Pausenzeit wählen">' +
+              '<div class="setting-label" style="margin-bottom:4px;">Default Rest Time</div>' +
+              '<div class="setting-desc" style="margin-bottom:10px;">Default preset for new and spontaneous exercises</div>' +
+              '<div class="segmented-control cols-3" role="radiogroup" aria-label="Choose default rest time">' +
                 '<button type="button" class="seg-btn' + (defaultRest === 90 ? ' active' : '') + '" data-set-rest="90">90 s</button>' +
                 '<button type="button" class="seg-btn' + (defaultRest === 120 ? ' active' : '') + '" data-set-rest="120">120 s</button>' +
                 '<button type="button" class="seg-btn' + (defaultRest === 150 ? ' active' : '') + '" data-set-rest="150">150 s</button>' +
@@ -4060,31 +4130,31 @@
             '</div>' +
             '<div class="setting-row">' +
               '<div class="setting-info">' +
-                '<div class="setting-label">Display wach halten</div>' +
-                '<div class="setting-desc">Verhindert automatisches Abdunkeln während eines laufenden Trainings (Screen Wake Lock).</div>' +
+                '<div class="setting-label">Keep Display Awake</div>' +
+                '<div class="setting-desc">Prevents your screen from dimming during an active workout (Screen Wake Lock).</div>' +
               '</div>' +
-              '<label class="switch" aria-label="Display wach halten">' +
+              '<label class="switch" aria-label="Keep display awake">' +
                 '<input type="checkbox" id="toggle-keep-awake"' + (keepAwake ? ' checked' : '') + '>' +
                 '<span class="switch-track"></span>' +
               '</label>' +
             '</div>' +
             '<div class="setting-row">' +
               '<div class="setting-info">' +
-                '<div class="setting-label">Signalton am Pausenende</div>' +
-                '<div class="setting-desc">Dezenter Ton, sobald die Ziel-Pausenzeit erreicht ist (unterbricht keine Hintergrundmusik).</div>' +
+                '<div class="setting-label">Rest-End Sound</div>' +
+                '<div class="setting-desc">Plays a subtle chime when your target rest time is reached (does not pause background music).</div>' +
               '</div>' +
-              '<label class="switch" aria-label="Signalton am Pausenende">' +
+              '<label class="switch" aria-label="Rest-end sound">' +
                 '<input type="checkbox" id="toggle-timer-sound"' + (timerSound ? ' checked' : '') + '>' +
                 '<span class="switch-track"></span>' +
               '</label>' +
             '</div>' +
           '</section>' +
           '<section class="card">' +
-            '<h2 class="section-heading">Datensicherung (JSON-Backup)</h2>' +
-            '<p class="muted-text" style="margin-top:0;">Sichere regelmäßig deine Trainingspläne und dein Tagebuch als JSON-Datei (z. B. in iCloud Drive) oder stelle ein bestehendes Backup wieder her.</p>' +
+            '<h2 class="section-heading">Data Backup (JSON)</h2>' +
+            '<p class="muted-text" style="margin-top:0;">Back up your workout plans and diary regularly as a JSON file (e.g., to iCloud Drive) or restore from a saved backup.</p>' +
             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-              '<button type="button" id="backup-export-btn" class="btn btn-secondary btn-sm">Backup exportieren</button>' +
-              '<button type="button" id="backup-import-btn" class="btn btn-secondary btn-sm">Backup importieren</button>' +
+              '<button type="button" id="backup-export-btn" class="btn btn-secondary btn-sm">Export Backup</button>' +
+              '<button type="button" id="backup-import-btn" class="btn btn-secondary btn-sm">Import Backup</button>' +
             '</div>' +
           '</section>';
 
